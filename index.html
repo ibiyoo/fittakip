@@ -42,6 +42,12 @@
       border: 1px solid rgba(129, 140, 248, 0.45);
       box-shadow: 0 4px 20px -4px rgba(129, 140, 248, 0.35);
     }
+    .highlight-pulse { animation: pulseBorder 1.8s ease-out; }
+    @keyframes pulseBorder {
+      0% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.7); border-color: #818cf8; }
+      70% { box-shadow: 0 0 0 12px rgba(129, 140, 248, 0); border-color: #818cf8; }
+      100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); }
+    }
   </style>
 </head>
 <body class="antialiased bg-slate-100 text-zinc-900 dark:bg-[#07080f] dark:text-zinc-100 transition-colors duration-200">
@@ -378,7 +384,7 @@
             <img id="ai-photo-thumb" src="" alt="Önizleme" class="w-11 h-11 rounded-lg object-cover border border-zinc-300 dark:border-zinc-700 shrink-0" />
             <div class="min-w-0">
               <p class="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold truncate">Görsel hazır</p>
-              <p id="ai-photo-size-info" class="text-[10px] text-zinc-500 truncate">Analize hazır</p>
+              <p id="ai-photo-size-info" class="text-[10px] text-zinc-500 truncate">Hızlı mod hazır</p>
             </div>
           </div>
           <button type="button" onclick="clearSelectedPhoto()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-[11px] text-rose-500 font-bold ml-2 shrink-0">Sil</button>
@@ -436,8 +442,8 @@
     const STORAGE_KEY = 'fittakip_v1_data';
     const GEMINI_KEY_STORAGE = 'fittakip_gemini_api_key';
     const THEME_STORAGE_KEY = 'nsy_theme_mode';
-    // Safari'de tek model hata verirse sırayla diğer aktif modelleri dener
-    const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+    // En hızlı yanıt veren Flash-Lite ve Flash modelleri
+    const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
     
     const MEAL_DEFS = [
       { id: 'kahvalti', name: 'Kahvaltı', icon: '🍳' },
@@ -748,7 +754,7 @@
       });
     }
 
-    // ==================== GEMINI API (LOAD FAILED ÖNLEMLİ) ====================
+    // ==================== HIZLI GEMINI API (512PX + THINKING BUDGET: 0) ====================
     function getGeminiKey() {
       return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').replace(/\s+/g, '').trim();
     }
@@ -786,62 +792,61 @@
       input.focus();
     }
 
-    // Safari iOS'ta "Load failed" vermemesi için görseli maksimum 768px ve ~120 KB JPEG'e sıkıştırır
+    // Ultra hızlı 512px ve 0.60 JPEG sıkıştırma (~35-45 KB)
     function handlePhotoSelect(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
       const labelEl = document.getElementById('photo-btn-label');
-      labelEl.textContent = 'Hazırlanıyor...';
+      labelEl.textContent = 'Sıkıştırılıyor...';
 
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const canvas = document.createElement('canvas');
-            const maxDim = 768;
-            let w = img.naturalWidth || img.width || 640;
-            let h = img.naturalHeight || img.height || 640;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-              else { w = Math.round(w * maxDim / h); h = maxDim; }
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-            selectedPhotoBase64 = dataUrl.split(',')[1];
-            selectedPhotoMime = 'image/jpeg';
-
-            const sizeKb = Math.round((selectedPhotoBase64.length * 3) / 4 / 1024);
-            document.getElementById('ai-photo-thumb').src = dataUrl;
-            document.getElementById('ai-photo-size-info').textContent = `Hazır (${sizeKb} KB)`;
-            const wrap = document.getElementById('ai-photo-preview-wrap');
-            wrap.classList.remove('hidden');
-            wrap.classList.add('flex');
-            labelEl.textContent = 'Değiştir';
-            showToast('Fotoğraf hazır');
-          } catch (err) {
-            labelEl.textContent = 'Tabak / Etiket Çek';
-            alert('Fotoğraf sıkıştırılamadı: ' + err.message);
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const maxDim = 512;
+          let w = img.naturalWidth || img.width || 512;
+          let h = img.naturalHeight || img.height || 512;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
           }
-        };
-        img.onerror = () => {
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.60);
+          selectedPhotoBase64 = dataUrl.split(',')[1];
+          selectedPhotoMime = 'image/jpeg';
+
+          const sizeKb = Math.round((selectedPhotoBase64.length * 3) / 4 / 1024);
+          document.getElementById('ai-photo-thumb').src = dataUrl;
+          document.getElementById('ai-photo-size-info').textContent = `Hızlı mod (${sizeKb} KB)`;
+          const wrap = document.getElementById('ai-photo-preview-wrap');
+          wrap.classList.remove('hidden');
+          wrap.classList.add('flex');
+          labelEl.textContent = 'Değiştir';
+          showToast(`Hazır (${sizeKb} KB)`);
+        } catch (err) {
           labelEl.textContent = 'Tabak / Etiket Çek';
-          alert('Görsel formatı desteklenmedi. iPhone Ayarlar > Kamera > Biçimler kısmından "En Uyumlu" seçebilirsiniz.');
-        };
-        img.src = e.target.result;
+          alert('Fotoğraf işlenemedi: ' + err.message);
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
       };
-      reader.onerror = () => {
+
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
         labelEl.textContent = 'Tabak / Etiket Çek';
-        alert('Dosya okunamadı.');
+        alert('Görsel açılamadı. iPhone Ayarlar > Kamera > Biçimler kısmından "En Uyumlu" seçebilirsiniz.');
       };
-      reader.readAsDataURL(file);
+
+      img.src = objectUrl;
     }
 
     function clearSelectedPhoto() {
@@ -864,13 +869,15 @@
       }
 
       if (!navigator.onLine) {
-        throw new Error('İnternet bağlantınız yok görünüyor.');
+        throw new Error('İnternet bağlantınız yok.');
       }
 
       const bodyStr = JSON.stringify({
         contents: [{ parts }],
         generationConfig: {
           temperature: 0.1,
+          maxOutputTokens: 256,
+          thinkingConfig: { thinkingBudget: 0 },
           ...(jsonMode ? { responseMimeType: "application/json" } : {})
         }
       });
@@ -879,7 +886,7 @@
 
       for (const modelName of GEMINI_MODELS) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 25000);
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
 
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -894,8 +901,27 @@
           if (!res.ok) {
             const errJson = await res.json().catch(() => ({}));
             const msg = errJson.error?.message || `HTTP ${res.status}`;
-            // Model bulunamadı veya kullanımdan kalktıysa sıradaki modele geç
-            if (res.status === 404 || res.status === 400 && msg.toLowerCase().includes('model')) {
+            // thinkingConfig desteklemeyen eski model varyantı gelirse thinkingConfig olmadan tekrar dene
+            if (res.status === 400 && msg.toLowerCase().includes('thinking')) {
+              const fallbackRes = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ parts }],
+                  generationConfig: {
+                    temperature: 0.1,
+                    maxOutputTokens: 256,
+                    ...(jsonMode ? { responseMimeType: "application/json" } : {})
+                  }
+                })
+              });
+              if (fallbackRes.ok) {
+                const fData = await fallbackRes.json();
+                const fText = fData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (fText) return fText;
+              }
+            }
+            if (res.status === 404 || (res.status === 400 && msg.toLowerCase().includes('model'))) {
               lastError = new Error(msg);
               continue;
             }
@@ -908,20 +934,18 @@
         } catch (err) {
           clearTimeout(timeoutId);
           if (err.name === 'AbortError') {
-            lastError = new Error('İstek zaman aşımına uğradı. Bağlantınızı kontrol edip tekrar deneyin.');
+            lastError = new Error('Zaman aşımı (10 sn). Bağlantınızı kontrol edip tekrar deneyin.');
+            break;
           } else if (err.message === 'Load failed' || err.message === 'Failed to fetch') {
-            lastError = new Error('Sunucuya bağlanılamadı (Load failed). İnternet bağlantınızı kontrol edin veya fotoğraf yerine yemek adını yazarak deneyin.');
+            lastError = new Error('Bağlantı kesildi (Load failed). İnternetinizi kontrol edip tekrar deneyin.');
+            break;
           } else {
             lastError = err;
-          }
-          // Ağ hatasında da diğer modeli denemeden çık
-          if (err.message === 'Load failed' || err.message === 'Failed to fetch' || err.name === 'AbortError') {
-            break;
           }
         }
       }
 
-      throw lastError || new Error('Bilinmeyen API hatası');
+      throw lastError || new Error('API yanıt vermedi');
     }
 
     function extractJsonSafe(text) {
@@ -945,16 +969,15 @@
       const btn = document.getElementById('btn-ai-analyze');
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span>Hesaplanıyor...</span>';
+      btn.innerHTML = '<span>Hızlı hesaplanıyor...</span>';
 
       try {
-        const systemInstruction = `Sen hassas bir spor beslenmesi ve ürün etiketi analiz uzmanısın.
-Kurallar:
-1. Fotoğrafta ambalaj veya "Besin Değerleri" tablosu varsa, 100g enerji (kcal) ve protein (g) değerini paketin toplam net ağırlığıyla çarparak TAM PAKET toplamını hesapla.
-2. Kullanıcı sadece marka/ürün adı yazdıysa (örneğin "mentos", "snickers", "protein bar"), 1 TAM RULO / TAM PAKET standart Türkiye ambalajının toplam kalorisini baz al (örneğin 1 rulo/kutu Mentos ~145-181 kcal'dir, tek draje olarak 10 kcal yazma).
-3. Tabak yemeği ise Türkiye porsiyon standartlarına göre kalori ve protein hesapla.
-4. Sadece geçerli JSON döndür: {"kcal": 181, "protein": 0, "ozet": "1 kutu Mentos"}.
-Kullanıcı girişi: "${promptText || 'Görseldeki ürün veya öğün'}"`;
+        const systemInstruction = `Spor beslenmesi ve ürün etiketi uzmanısın.
+1. Etiket fotoğrafında 100g enerji (kcal) ve protein (g) değerini paketin toplam net gramajıyla çarpıp TAM PAKET toplamını ver.
+2. Tek ürün adı yazıldıysa (örn. "mentos", "snickers") 1 TAM RULO/PAKET toplam kalorisini baz al (1 kutu Mentos ~181 kcal'dir, tek şeker olarak 10 kcal yazma).
+3. Tabak yemeğinde gerçekçi porsiyon kalorisi ve proteini ver.
+Sadece JSON döndür: {"kcal": 181, "protein": 0, "ozet": "Kısa özet"}.
+Giriş: "${promptText || 'Görseldeki öğün'}"`;
 
         const parts = [{ text: systemInstruction }];
         if (selectedPhotoBase64) {
@@ -969,9 +992,9 @@ Kullanıcı girişi: "${promptText || 'Görseldeki ürün veya öğün'}"`;
         document.getElementById('modal-meal-protein').value = Math.round(Number(parsed.protein) || 0);
         if (parsed.ozet) document.getElementById('modal-meal-note').value = parsed.ozet;
         else if (promptText) document.getElementById('modal-meal-note').value = promptText;
-        showToast('Kalori ve protein hesaplandı!');
+        showToast('Hesaplandı!');
       } catch (e) {
-        alert('Hesaplama hatası: ' + e.message);
+        alert('Hata: ' + e.message);
       } finally {
         btn.disabled = false;
         btn.innerHTML = origHtml;
@@ -992,7 +1015,7 @@ Kullanıcı girişi: "${promptText || 'Görseldeki ürün veya öğün'}"`;
         if (md && (md.kcal > 0 || md.note)) {
           intakeCal += Number(md.kcal) || 0;
           intakeProt += Number(md.protein) || 0;
-          eatenList.push(`${m.name}: ${md.note || 'Belirtilmedi'} (${md.kcal} kcal, ${md.protein}g protein)`);
+          eatenList.push(`${m.name}: ${md.note || '-'} (${md.kcal} kcal, ${md.protein}g P)`);
         }
       });
 
@@ -1009,15 +1032,10 @@ Kullanıcı girişi: "${promptText || 'Görseldeki ürün veya öğün'}"`;
 
       btn.disabled = true;
       box.classList.remove('hidden');
-      box.textContent = 'Günlük makroların analiz ediliyor...';
+      box.textContent = 'Analiz ediliyor...';
 
       try {
-        const prompt = `Kullanıcı: İbrahim Önsoy (184 cm, ${activeKg.toFixed(1)} kg, Push-Pull-Legs antrenmanı yapıyor).
-Bugünün durumu: ${day.workout || 'Seçilmedi'}.
-Bugün yenilenler: ${eatenList.length ? eatenList.join('; ') : 'Henüz öğün girilmedi'}.
-Kalan kalori: ${remCal} kcal. Kalan protein: ${remProt} g.
-Evde pratik hazırlanabilecek kalan makrolara uygun 2 kısa öğün önerisi ver (maksimum 4 cümle).`;
-
+        const prompt = `İbrahim Önsoy (184 cm, ${activeKg.toFixed(1)} kg, PPL antrenmanı). Durum: ${day.workout || 'Seçilmedi'}. Yenilenler: ${eatenList.join('; ') || 'Yok'}. Kalan: ${remCal} kcal, ${remProt} g protein. Evde pratik hazırlanabilecek kalan makrolara tam uyan 2 kısa öğün alternatifi yaz (max 3 cümle).`;
         const reply = await callGemini([{ text: prompt }], false);
         if (reply) box.textContent = reply.trim();
       } catch (e) {
@@ -1385,11 +1403,38 @@ Evde pratik hazırlanabilecek kalan makrolara uygun 2 kısa öğün önerisi ver
       lucide.createIcons();
     }
 
+    function handleUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const action = (params.get('ekle') || '').toLowerCase();
+      if (!action) return;
+
+      if (['kahvalti', 'ogle', 'aksam', 'ara'].includes(action)) {
+        switchTab('daily');
+        setTimeout(() => openMealModal(action), 200);
+      } else if (action === 'spor') {
+        switchTab('daily');
+        setTimeout(() => {
+          const el = document.getElementById('workout-section');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('highlight-pulse');
+        }, 200);
+      } else if (action === 'kilo') {
+        switchTab('weekly');
+        setTimeout(() => {
+          const el = document.getElementById('weight-section');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('highlight-pulse');
+          document.getElementById('input-weight-kg').focus();
+        }, 200);
+      }
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2600);
+      setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
     function escapeHtml(str) {
@@ -1402,6 +1447,7 @@ Evde pratik hazırlanabilecek kalan makrolara uygun 2 kısa öğün önerisi ver
       loadData();
       renderDaily();
       lucide.createIcons();
+      handleUrlParams();
     });
   </script>
 </body>
