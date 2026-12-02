@@ -7,14 +7,19 @@
   <!-- iOS PWA (Ana Ekrana Ekle) Ayarları -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FitTakip" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-title" content="NSY" />
+  <meta name="theme-color" content="#09090b" id="meta-theme-color" />
   
-  <!-- Uygulama İkonu -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2310b981'/%3E%3Cpath d='M160 256h192M128 208v96M384 208v96M96 224v64M416 224v64' stroke='%2309090b' stroke-width='36' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- Özel "Önsoy" Ana Ekran Uygulama İkonu (iOS PWA için PNG üretici + SVG) -->
+  <link id="apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='url(%23g)' fill-opacity='0.16' stroke='%2310b981' stroke-width='10'/%3E%3Ctext x='256' y='245' text-anchor='middle' fill='%2310b981' font-family='system-ui,-apple-system,sans-serif' font-weight='900' font-size='108' letter-spacing='-3'%3EÖnsoy%3C/text%3E%3Crect x='146' y='282' width='220' height='6' rx='3' fill='%2310b981' fill-opacity='0.6'/%3E%3Ctext x='256' y='345' text-anchor='middle' fill='%23f4f4f5' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='44' letter-spacing='10'%3ENSY FIT%3C/text%3E%3C/svg%3E" />
 
-  <title>FitTakip AI — İbrahim Önsoy</title>
+  <title>NSY — İbrahim Önsoy</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
   <script src="https://unpkg.com/lucide@latest"></script>
   
   <style>
@@ -23,8 +28,6 @@
       --sab: env(safe-area-inset-bottom, 20px);
     }
     body {
-      background-color: #09090b;
-      color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       padding-top: var(--sat);
       padding-bottom: calc(84px + var(--sab));
@@ -40,10 +43,8 @@
       margin: 0;
     }
     .glass-card {
-      background: rgba(24, 24, 27, 0.85);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(63, 63, 70, 0.45);
     }
     .highlight-pulse {
       animation: pulseBorder 1.8s ease-out;
@@ -55,37 +56,46 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-zinc-950">
+<body class="antialiased bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200 selection:bg-emerald-500 selection:text-zinc-950">
 
   <!-- Üst Bilgi Barı -->
-  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
-    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-          <i data-lucide="flame" class="w-5 h-5"></i>
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80 px-3.5 py-2.5">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-1.5">
+      <!-- Sol: Özel "Önsoy" İkonu & NSY Başlığı -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-emerald-500/15 border border-emerald-500/40 flex flex-col items-center justify-center shrink-0 shadow-sm">
+          <span class="text-[10px] font-black tracking-tight text-emerald-400 leading-none">Önsoy</span>
+          <span class="text-[7px] font-bold tracking-widest text-zinc-300 mt-0.5 leading-none">NSY</span>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-bold tracking-tight text-zinc-100">FitTakip</h1>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800/90 text-emerald-400 border border-zinc-700/80 truncate">
+            <h1 class="text-sm font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">NSY</h1>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 truncate">
               İbrahim Önsoy
             </span>
           </div>
-          <p id="header-subtitle" class="text-[11px] text-zinc-400 truncate">Günlük Özet</p>
+          <p id="header-subtitle" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Günlük Özet</p>
         </div>
       </div>
 
-      <!-- Tarih Navigasyonu -->
-      <div id="date-nav" class="flex items-center gap-0.5 bg-zinc-900 border border-zinc-800 rounded-xl p-1 shrink-0">
-        <button onclick="changeDate(-1)" class="p-1.5 rounded-lg text-zinc-400 hover:text-white active:bg-zinc-800" aria-label="Önceki Gün">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+      <!-- Sağ: Tema Butonu + Tarih Navigasyonu -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Tema Değiştir"
+          class="p-2 rounded-xl bg-zinc-200/80 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-500 transition active:scale-95">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
-        <button onclick="resetToToday()" id="current-date-label" class="px-2 py-1 text-xs font-semibold text-zinc-200 min-w-[76px] text-center">
-          Bugün
-        </button>
-        <button onclick="changeDate(1)" class="p-1.5 rounded-lg text-zinc-400 hover:text-white active:bg-zinc-800" aria-label="Sonraki Gün">
-          <i data-lucide="chevron-right" class="w-4 h-4"></i>
-        </button>
+
+        <div id="date-nav" class="flex items-center gap-0.5 bg-zinc-200/80 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl p-0.5">
+          <button onclick="changeDate(-1)" class="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white active:bg-zinc-300 dark:active:bg-zinc-800" aria-label="Önceki Gün">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="resetToToday()" id="current-date-label" class="px-1.5 py-1 text-xs font-semibold text-zinc-800 dark:text-zinc-200 min-w-[66px] text-center">
+            Bugün
+          </button>
+          <button onclick="changeDate(1)" class="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white active:bg-zinc-300 dark:active:bg-zinc-800" aria-label="Sonraki Gün">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -97,134 +107,137 @@
     <section id="tab-daily" class="space-y-5">
       
       <!-- Kalori & Protein Özet Kartı -->
-      <div class="glass-card rounded-2xl p-4 space-y-4">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Kalori</span>
-                <span id="day-mode-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Kalori</span>
+                <span id="day-mode-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
                   Antrenman Hedefi
+                </span>
+                <span id="active-weight-pill" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                  98.0 kg bazlı
                 </span>
               </div>
               <div class="flex items-baseline gap-1.5 mt-1">
-                <span id="daily-intake" class="text-3xl font-extrabold text-white">0</span>
-                <span class="text-sm text-zinc-400">/ <span id="daily-target-display">2400</span> kcal</span>
+                <span id="daily-intake" class="text-3xl font-extrabold text-zinc-900 dark:text-white">0</span>
+                <span class="text-sm text-zinc-500 dark:text-zinc-400">/ <span id="daily-target-display">2303</span> kcal</span>
               </div>
             </div>
             <div class="text-right">
-              <span id="remaining-label" class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Kalan</span>
-              <div id="daily-remaining" class="text-2xl font-bold text-emerald-400 mt-0.5">2400</div>
+              <span id="remaining-label" class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Kalan</span>
+              <div id="daily-remaining" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">2303</div>
             </div>
           </div>
 
-          <div class="w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden p-0.5">
+          <div class="w-full h-2.5 bg-zinc-200 dark:bg-zinc-800/90 rounded-full overflow-hidden p-0.5">
             <div id="calorie-progress" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
         <!-- Protein Satırı -->
-        <div class="space-y-2 pt-2 border-t border-zinc-800/70">
+        <div class="space-y-2 pt-2 border-t border-zinc-200 dark:border-zinc-800/70">
           <div class="flex items-center justify-between">
             <div class="flex items-baseline gap-1.5">
-              <span class="text-xs font-semibold text-violet-400 uppercase tracking-wider mr-1">Protein:</span>
-              <span id="daily-protein-intake" class="text-lg font-extrabold text-white">0</span>
-              <span class="text-xs text-zinc-400">/ <span id="daily-protein-target-display">180</span> g</span>
+              <span class="text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider mr-1">Protein:</span>
+              <span id="daily-protein-intake" class="text-lg font-extrabold text-zinc-900 dark:text-white">0</span>
+              <span class="text-xs text-zinc-500 dark:text-zinc-400">/ <span id="daily-protein-target-display">181</span> g</span>
             </div>
-            <span id="daily-protein-remaining" class="text-xs font-semibold text-violet-300">180 g kaldı</span>
+            <span id="daily-protein-remaining" class="text-xs font-semibold text-violet-600 dark:text-violet-300">181 g kaldı</span>
           </div>
 
-          <div class="w-full h-2 bg-zinc-800/90 rounded-full overflow-hidden p-0.5">
+          <div class="w-full h-2 bg-zinc-200 dark:bg-zinc-800/90 rounded-full overflow-hidden p-0.5">
             <div id="protein-progress" class="h-full bg-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
         <!-- Alt Metrikler: Yakılan & Net Kalori -->
-        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-zinc-800/80">
-          <div class="bg-zinc-900/80 rounded-xl p-2.5 flex items-center justify-between">
+        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800/80">
+          <div class="bg-zinc-100 dark:bg-zinc-950/60 rounded-xl p-2.5 flex items-center justify-between border border-zinc-200/70 dark:border-zinc-800/60">
             <div>
-              <p class="text-[11px] text-zinc-400">Spor Yakımı</p>
-              <p id="daily-burned" class="text-sm font-bold text-amber-400">0 kcal</p>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Spor Yakımı</p>
+              <p id="daily-burned" class="text-sm font-bold text-amber-600 dark:text-amber-400">0 kcal</p>
             </div>
-            <i data-lucide="zap" class="w-4 h-4 text-amber-400/70"></i>
+            <i data-lucide="zap" class="w-4 h-4 text-amber-500/80"></i>
           </div>
-          <div class="bg-zinc-900/80 rounded-xl p-2.5 flex items-center justify-between">
+          <div class="bg-zinc-100 dark:bg-zinc-950/60 rounded-xl p-2.5 flex items-center justify-between border border-zinc-200/70 dark:border-zinc-800/60">
             <div>
-              <p class="text-[11px] text-zinc-400">Net Kalori</p>
-              <p id="daily-net" class="text-sm font-bold text-sky-400">0 kcal</p>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Net Kalori</p>
+              <p id="daily-net" class="text-sm font-bold text-sky-600 dark:text-sky-400">0 kcal</p>
             </div>
-            <i data-lucide="activity" class="w-4 h-4 text-sky-400/70"></i>
+            <i data-lucide="activity" class="w-4 h-4 text-sky-500/80"></i>
           </div>
         </div>
 
         <!-- AI Akıllı Koç Önerisi Butonu -->
         <div class="pt-1">
           <button type="button" onclick="askAiCoach()" id="btn-ai-coach"
-            class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-600/20 to-emerald-600/20 hover:from-violet-600/30 hover:to-emerald-600/30 border border-violet-500/30 text-xs font-semibold text-zinc-100 flex items-center justify-center gap-2 transition active:scale-98">
-            <i data-lucide="sparkles" class="w-4 h-4 text-violet-400"></i>
+            class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-500/15 to-emerald-500/15 hover:from-violet-500/25 hover:to-emerald-500/25 border border-violet-500/30 text-xs font-semibold text-zinc-800 dark:text-zinc-100 flex items-center justify-center gap-2 transition active:scale-98">
+            <i data-lucide="sparkles" class="w-4 h-4 text-violet-500 dark:text-violet-400"></i>
             <span>Kalan Makroma Göre AI Öğün Öner</span>
           </button>
-          <div id="ai-coach-box" class="hidden mt-2.5 bg-zinc-950/90 border border-violet-500/30 rounded-xl p-3 text-xs text-zinc-300 leading-relaxed whitespace-pre-line"></div>
+          <div id="ai-coach-box" class="hidden mt-2.5 bg-zinc-100 dark:bg-zinc-950/90 border border-violet-500/30 rounded-xl p-3 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line"></div>
         </div>
       </div>
 
       <!-- Öğünler Bölümü -->
       <div class="space-y-3">
         <div class="flex items-center justify-between px-1">
-          <h2 class="text-sm font-semibold text-zinc-300 flex items-center gap-1.5">
-            <i data-lucide="utensils" class="w-4 h-4 text-emerald-400"></i> Öğünler
+          <h2 class="text-sm font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+            <i data-lucide="utensils" class="w-4 h-4 text-emerald-500"></i> Öğünler
           </h2>
-          <span class="text-xs text-zinc-500">AI ile hesaplamak için dokun</span>
+          <span class="text-xs text-zinc-500">Fotoğraf veya yazıyla ekle</span>
         </div>
 
         <div id="meals-container" class="space-y-2.5"></div>
       </div>
 
       <!-- Antrenman & Kardiyo Bölümü -->
-      <div id="workout-section" class="glass-card rounded-2xl p-4 space-y-4">
+      <div id="workout-section" class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-zinc-200 flex items-center gap-1.5">
-            <i data-lucide="dumbbell" class="w-4 h-4 text-amber-400"></i> Antrenman & Kardiyo
+          <h2 class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
+            <i data-lucide="dumbbell" class="w-4 h-4 text-amber-500"></i> Antrenman & Kardiyo
           </h2>
-          <span id="workout-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Seçilmedi</span>
+          <span id="workout-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">Seçilmedi</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="selectWorkout('İtiş (Push)')" data-workout="İtiş (Push)"
-            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950/70 text-sm font-semibold text-zinc-700 dark:text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
             <span>💪</span> İtiş (Push)
           </button>
           <button type="button" onclick="selectWorkout('Çekiş (Pull)')" data-workout="Çekiş (Pull)"
-            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950/70 text-sm font-semibold text-zinc-700 dark:text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
             <span>🦍</span> Çekiş (Pull)
           </button>
           <button type="button" onclick="selectWorkout('Bacak (Legs)')" data-workout="Bacak (Legs)"
-            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950/70 text-sm font-semibold text-zinc-700 dark:text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
             <span>🦵</span> Bacak (Legs)
           </button>
           <button type="button" onclick="selectWorkout('Dinlenme')" data-workout="Dinlenme"
-            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950/70 text-sm font-semibold text-zinc-700 dark:text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
             <span>🔋</span> Dinlenme
           </button>
         </div>
 
         <div class="grid grid-cols-2 gap-3 pt-1">
           <div class="space-y-1">
-            <label for="input-weight-cal" class="block text-[11px] font-medium text-zinc-400">Ağırlık Yakımı (kcal)</label>
+            <label for="input-weight-cal" class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Ağırlık Yakımı (kcal)</label>
             <div class="relative">
               <input id="input-weight-cal" type="number" inputmode="numeric" placeholder="0"
                 oninput="updateBurnedCalories()"
-                class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-base font-bold text-white outline-none transition" />
-              <span class="absolute right-3 top-3 text-xs text-zinc-500">kcal</span>
+                class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-base font-bold text-zinc-900 dark:text-white outline-none transition" />
+              <span class="absolute right-3 top-3 text-xs text-zinc-400">kcal</span>
             </div>
           </div>
           <div class="space-y-1">
-            <label for="input-cardio-cal" class="block text-[11px] font-medium text-zinc-400">Kardiyo Yakımı (kcal)</label>
+            <label for="input-cardio-cal" class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Kardiyo Yakımı (kcal)</label>
             <div class="relative">
               <input id="input-cardio-cal" type="number" inputmode="numeric" placeholder="0"
                 oninput="updateBurnedCalories()"
-                class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-base font-bold text-white outline-none transition" />
-              <span class="absolute right-3 top-3 text-xs text-zinc-500">kcal</span>
+                class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-base font-bold text-zinc-900 dark:text-white outline-none transition" />
+              <span class="absolute right-3 top-3 text-xs text-zinc-400">kcal</span>
             </div>
           </div>
         </div>
@@ -235,43 +248,43 @@
     <!-- ==================== SEKME 2: HAFTALIK & KİLO ==================== -->
     <section id="tab-weekly" class="hidden space-y-5">
       
-      <div class="glass-card rounded-2xl p-4 space-y-4">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-bold text-white">Son 7 Gün Özeti</h2>
-            <p id="weekly-date-range" class="text-xs text-zinc-400 mt-0.5">-</p>
+            <h2 class="text-sm font-bold text-zinc-900 dark:text-white">Son 7 Gün Özeti</h2>
+            <p id="weekly-date-range" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">-</p>
           </div>
-          <span id="weekly-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span id="weekly-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
             Başarılı
           </span>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-zinc-900/90 rounded-xl p-3 border border-zinc-800/70">
-            <p class="text-[11px] text-zinc-400">Alınan</p>
-            <p id="weekly-total-intake" class="text-base font-extrabold text-white mt-0.5">0</p>
-            <p class="text-[10px] text-zinc-500">kcal</p>
+          <div class="bg-zinc-100 dark:bg-zinc-950/70 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800/70">
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Alınan</p>
+            <p id="weekly-total-intake" class="text-base font-extrabold text-zinc-900 dark:text-white mt-0.5">0</p>
+            <p class="text-[10px] text-zinc-400">kcal</p>
           </div>
-          <div class="bg-zinc-900/90 rounded-xl p-3 border border-zinc-800/70">
-            <p class="text-[11px] text-zinc-400">Yakılan</p>
-            <p id="weekly-total-burned" class="text-base font-extrabold text-amber-400 mt-0.5">0</p>
-            <p class="text-[10px] text-zinc-500">kcal</p>
+          <div class="bg-zinc-100 dark:bg-zinc-950/70 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800/70">
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Yakılan</p>
+            <p id="weekly-total-burned" class="text-base font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0</p>
+            <p class="text-[10px] text-zinc-400">kcal</p>
           </div>
-          <div class="bg-zinc-900/90 rounded-xl p-3 border border-zinc-800/70">
-            <p class="text-[11px] text-zinc-400">7G Bütçe</p>
-            <p id="weekly-target-kcal" class="text-base font-extrabold text-zinc-300 mt-0.5">0</p>
-            <p class="text-[10px] text-zinc-500">kcal</p>
+          <div class="bg-zinc-100 dark:bg-zinc-950/70 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800/70">
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">7G Bütçe</p>
+            <p id="weekly-target-kcal" class="text-base font-extrabold text-zinc-700 dark:text-zinc-300 mt-0.5">0</p>
+            <p class="text-[10px] text-zinc-400">kcal</p>
           </div>
         </div>
 
-        <div class="bg-zinc-900/90 rounded-xl px-3.5 py-2.5 border border-zinc-800/70 flex items-center justify-between">
+        <div class="bg-zinc-100 dark:bg-zinc-950/70 rounded-xl px-3.5 py-2.5 border border-zinc-200 dark:border-zinc-800/70 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-violet-500"></span>
-            <span class="text-xs font-medium text-zinc-300">7 Günlük Toplam Protein</span>
+            <span class="text-xs font-medium text-zinc-700 dark:text-zinc-300">7 Günlük Toplam Protein</span>
           </div>
           <div class="text-right">
-            <span id="weekly-total-protein" class="text-sm font-extrabold text-violet-400">0 g</span>
-            <span id="weekly-avg-protein" class="text-[11px] text-zinc-400 ml-1">(Ort: 0 g/gün)</span>
+            <span id="weekly-total-protein" class="text-sm font-extrabold text-violet-600 dark:text-violet-400">0 g</span>
+            <span id="weekly-avg-protein" class="text-[11px] text-zinc-500 dark:text-zinc-400 ml-1">(Ort: 0 g/gün)</span>
           </div>
         </div>
 
@@ -280,41 +293,42 @@
         </div>
       </div>
 
-      <div class="glass-card rounded-2xl p-4 space-y-3">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-400"></i> Haftalık Antrenmanlar
+          <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+            <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-500"></i> Haftalık Antrenmanlar
           </h2>
-          <span id="weekly-workout-goal-text" class="text-xs font-semibold text-emerald-400">0 / 4 Gün</span>
+          <span id="weekly-workout-goal-text" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0 / 4 Gün</span>
         </div>
 
         <div id="weekly-workout-summary" class="flex flex-wrap gap-2"></div>
         <div id="weekly-workout-days" class="grid grid-cols-7 gap-1 pt-1"></div>
       </div>
 
-      <div id="weight-section" class="glass-card rounded-2xl p-4 space-y-4">
+      <!-- Kilo Takibi Bölümü -->
+      <div id="weight-section" class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-              <i data-lucide="scale" class="w-4 h-4 text-sky-400"></i> Kilo Takibi
+            <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <i data-lucide="scale" class="w-4 h-4 text-sky-500"></i> Günlük & Haftalık Kilo Takibi
             </h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Haftalık tartım kaydı ve değişim</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Kilo girdikçe kalori ve protein hedeflerin güncellenir</p>
           </div>
-          <div id="weight-diff-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300">
-            -- kg
+          <div id="weight-diff-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+            98.0 kg
           </div>
         </div>
 
         <div class="flex gap-2">
-          <input id="input-weight-kg" type="number" step="0.1" inputmode="decimal" placeholder="Örn: 98.4"
-            class="flex-1 bg-zinc-900 border border-zinc-800 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-base font-bold text-white outline-none" />
+          <input id="input-weight-kg" type="number" step="0.1" inputmode="decimal" placeholder="Örn: 97.6"
+            class="flex-1 bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           <button onclick="addWeightEntry()"
             class="bg-sky-500 hover:bg-sky-400 active:scale-95 text-zinc-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">
             Kaydet
           </button>
         </div>
 
-        <div id="weight-chart-container" class="bg-zinc-900/70 rounded-xl p-3 border border-zinc-800/60 hidden">
+        <div id="weight-chart-container" class="bg-zinc-100 dark:bg-zinc-950/70 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800/60 hidden">
           <svg id="weight-svg" class="w-full h-28 overflow-visible" viewBox="0 0 300 90"></svg>
         </div>
 
@@ -327,81 +341,103 @@
     <section id="tab-settings" class="hidden space-y-5">
       
       <!-- Yapay Zeka (Gemini API) Ayarı -->
-      <div class="glass-card rounded-2xl p-4 space-y-3 border-violet-500/30">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-violet-500/30 rounded-2xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4 text-violet-400"></i> Yapay Zeka (Gemini API)
+          <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-violet-500"></i> Yapay Zeka (Gemini 3.5 Flash-Lite)
           </h2>
-          <span id="ai-status-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Bağlı Değil</span>
+          <span id="ai-status-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">Bağlı Değil</span>
         </div>
-        <p class="text-xs text-zinc-400 leading-relaxed">
-          Google AI Studio'dan aldığın ücretsiz API anahtarını buraya yapıştır. Anahtar sadece senin cihazında saklanır, GitHub'a gönderilmez.
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          Google AI Studio'dan aldığın ücretsiz API anahtarını buraya yapıştır. Anahtar sadece senin cihazında saklanır.
         </p>
         <div class="flex gap-2">
           <input id="setting-gemini-key" type="password" placeholder="AIzaSy..."
-            class="flex-1 bg-zinc-900 border border-zinc-800 focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white outline-none" />
+            class="flex-1 bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-zinc-900 dark:text-white outline-none" />
           <button onclick="saveGeminiKey()"
-            class="bg-violet-500 hover:bg-violet-400 active:scale-95 text-zinc-950 font-bold px-4 py-2.5 rounded-xl text-xs transition">
+            class="bg-violet-500 hover:bg-violet-400 active:scale-95 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition">
             Kaydet
           </button>
         </div>
       </div>
 
       <!-- Hedef Ayarları -->
-      <div class="glass-card rounded-2xl p-4 space-y-4">
-        <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-          <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i> Günlük & Haftalık Hedefler
-        </h2>
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+            <i data-lucide="target" class="w-4 h-4 text-emerald-500"></i> Kiloya Göre Hedef Motoru
+          </h2>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="setting-auto-calc" type="checkbox" checked onchange="toggleAutoCalc()" class="w-4 h-4 accent-emerald-500 rounded" />
+            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Otomatik</span>
+          </label>
+        </div>
+
+        <div class="bg-zinc-100 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-zinc-600 dark:text-zinc-400">Güncel Baz Kilo (kg)</span>
+            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Ant: 23.5x | Din: 22x | Prot: 1.85x</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="setting-current-weight" type="number" step="0.1" inputmode="decimal" value="98.0"
+              oninput="previewAutoTargetsFromInput()"
+              class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-base font-extrabold text-zinc-900 dark:text-white outline-none" />
+            <button type="button" onclick="recalculateFromCurrentWeight()"
+              class="px-3.5 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-xs font-bold text-emerald-600 dark:text-emerald-400 transition">
+              Hesapla
+            </button>
+          </div>
+        </div>
 
         <div class="space-y-3">
           <div>
-            <label for="setting-training-cal" class="block text-xs font-medium text-zinc-400 mb-1">Antrenman Günü Hedefi (kcal)</label>
-            <input id="setting-training-cal" type="number" inputmode="numeric" value="2400"
-              class="w-full bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-white outline-none" />
+            <label for="setting-training-cal" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Antrenman Günü Hedefi (kcal)</label>
+            <input id="setting-training-cal" type="number" inputmode="numeric" value="2303"
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <div>
-            <label for="setting-rest-cal" class="block text-xs font-medium text-zinc-400 mb-1">Dinlenme Günü Hedefi (kcal)</label>
-            <input id="setting-rest-cal" type="number" inputmode="numeric" value="2150"
-              class="w-full bg-zinc-900 border border-zinc-800 focus:border-sky-500 rounded-xl px-3.5 py-3 text-base font-bold text-white outline-none" />
+            <label for="setting-rest-cal" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Dinlenme Günü Hedefi (kcal)</label>
+            <input id="setting-rest-cal" type="number" inputmode="numeric" value="2156"
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-sky-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <div>
-            <label for="setting-protein-target" class="block text-xs font-medium text-zinc-400 mb-1">Günlük Protein Hedefi (gram)</label>
-            <input id="setting-protein-target" type="number" inputmode="numeric" value="180"
-              class="w-full bg-zinc-900 border border-zinc-800 focus:border-violet-500 rounded-xl px-3.5 py-3 text-base font-bold text-white outline-none" />
+            <label for="setting-protein-target" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Günlük Protein Hedefi (gram)</label>
+            <input id="setting-protein-target" type="number" inputmode="numeric" value="181"
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-violet-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <div>
-            <label for="setting-workout-target" class="block text-xs font-medium text-zinc-400 mb-1">Haftalık Antrenman Günü Hedefi</label>
+            <label for="setting-workout-target" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Haftalık Antrenman Günü Hedefi</label>
             <input id="setting-workout-target" type="number" inputmode="numeric" min="1" max="7" value="4"
-              class="w-full bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-white outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <button onclick="saveSettings()"
             class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-zinc-950 font-bold py-3 rounded-xl text-sm transition">
-            Hedefleri Kaydet
+            Ayarları ve Hedefleri Kaydet
           </button>
         </div>
       </div>
 
       <!-- Veri Yedekleme (JSON Export / Import) -->
-      <div class="glass-card rounded-2xl p-4 space-y-4">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
         <div>
-          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="database" class="w-4 h-4 text-sky-400"></i> Veri Yedekleme (JSON)
+          <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+            <i data-lucide="database" class="w-4 h-4 text-sky-500"></i> Veri Yedekleme (JSON)
           </h2>
-          <p class="text-xs text-zinc-400 mt-1">Veriler cihazında saklanır. Tarayıcı önbelleğini temizlemeden önce yedek al.</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Veriler cihazında saklanır. Tarayıcı önbelleğini temizlemeden önce yedek al.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="exportJSON()"
-            class="flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95">
-            <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i> Dışa Aktar
+            class="flex items-center justify-center gap-2 bg-zinc-100 dark:bg-zinc-950 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95">
+            <i data-lucide="download" class="w-4 h-4 text-emerald-500"></i> Dışa Aktar
           </button>
 
-          <label class="flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95 cursor-pointer">
-            <i data-lucide="upload" class="w-4 h-4 text-sky-400"></i> İçe Aktar
+          <label class="flex items-center justify-center gap-2 bg-zinc-100 dark:bg-zinc-950 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4 text-sky-500"></i> İçe Aktar
             <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
           </label>
         </div>
@@ -412,41 +448,48 @@
   </main>
 
   <!-- ÖĞÜN DÜZENLEME & AI ANALİZ MODALI -->
-  <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-zinc-900 border-t border-zinc-800 rounded-t-3xl p-5 space-y-4 pb-8 max-h-[92vh] overflow-y-auto">
+  <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 rounded-t-3xl p-5 space-y-4 pb-8 max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span id="modal-meal-icon" class="text-xl">🍳</span>
-          <h3 id="modal-meal-title" class="text-base font-bold text-white">Kahvaltı</h3>
+          <h3 id="modal-meal-title" class="text-base font-bold text-zinc-900 dark:text-white">Kahvaltı</h3>
         </div>
-        <button onclick="closeMealModal()" class="p-2 rounded-full bg-zinc-800 text-zinc-400 hover:text-white">
+        <button onclick="closeMealModal()" class="p-2 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <!-- AI Öğün Asistanı Alanı -->
-      <div class="bg-zinc-950/90 border border-violet-500/30 rounded-2xl p-3 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold text-violet-300 flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-400"></i> AI ile Otomatik Hesapla
+      <div class="bg-zinc-100 dark:bg-zinc-950/90 border border-violet-500/30 rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-violet-600 dark:text-violet-300 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-500"></i> AI Kalori & Protein
           </span>
-          <label class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-semibold text-zinc-200 flex items-center gap-1 cursor-pointer active:scale-95">
-            <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <label class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-[11px] font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-xs">
+            <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-500"></i>
             <span id="photo-btn-label">Fotoğraf Çek / Seç</span>
             <input id="ai-meal-photo" type="file" accept="image/*" onchange="handlePhotoSelect(event)" class="hidden" />
           </label>
         </div>
 
         <input id="ai-meal-prompt" type="text" placeholder="Örn: 200g tavuk but, 1 kase pilav, 1 bardak ayran"
-          class="w-full bg-zinc-900 border border-zinc-800 focus:border-violet-500 rounded-xl px-3 py-2.5 text-xs text-white outline-none" />
+          class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-violet-500 rounded-xl px-3 py-2.5 text-xs text-zinc-900 dark:text-white outline-none" />
 
-        <div id="ai-photo-preview-wrap" class="hidden items-center justify-between bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-800">
-          <span class="text-[11px] text-emerald-400 font-medium truncate">Tabak fotoğrafı eklendi</span>
-          <button type="button" onclick="clearSelectedPhoto()" class="text-[11px] text-rose-400 font-semibold ml-2">Kaldır</button>
+        <!-- Seçilen Fotoğraf Önizlemesi -->
+        <div id="ai-photo-preview-wrap" class="hidden items-center justify-between bg-white dark:bg-zinc-900 p-2 rounded-xl border border-emerald-500/40">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="ai-photo-thumb" src="" alt="Önizleme" class="w-11 h-11 rounded-lg object-cover border border-zinc-300 dark:border-zinc-700 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold truncate">Fotoğraf hazır</p>
+              <p class="text-[10px] text-zinc-500 truncate">Hesapla butonuna dokun</p>
+            </div>
+          </div>
+          <button type="button" onclick="clearSelectedPhoto()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-[11px] text-rose-500 font-bold ml-2 shrink-0">Sil</button>
         </div>
 
         <button type="button" onclick="analyzeMealWithAI()" id="btn-ai-analyze"
-          class="w-full py-2 rounded-xl bg-violet-600 hover:bg-violet-500 active:scale-98 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+          class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 active:scale-98 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
           <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Kalori ve Proteini Hesapla
         </button>
       </div>
@@ -455,33 +498,33 @@
       <div class="space-y-3">
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="modal-meal-kcal" class="block text-xs font-medium text-zinc-400 mb-1">Kalori (kcal)</label>
+            <label for="modal-meal-kcal" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Kalori (kcal)</label>
             <input id="modal-meal-kcal" type="number" inputmode="numeric" placeholder="550"
-              class="w-full bg-zinc-950 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-white outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-zinc-900 dark:text-white outline-none" />
           </div>
           <div>
-            <label for="modal-meal-protein" class="block text-xs font-medium text-violet-300 mb-1">Protein (g)</label>
+            <label for="modal-meal-protein" class="block text-xs font-medium text-violet-600 dark:text-violet-300 mb-1">Protein (g)</label>
             <input id="modal-meal-protein" type="number" inputmode="numeric" placeholder="45"
-              class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-violet-300 outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-violet-600 dark:text-violet-300 outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" onclick="adjustModalKcal(100)" class="py-2 rounded-lg bg-zinc-800 text-xs font-semibold text-emerald-300 active:bg-zinc-700">+100 kcal</button>
-          <button type="button" onclick="adjustModalKcal(250)" class="py-2 rounded-lg bg-zinc-800 text-xs font-semibold text-emerald-300 active:bg-zinc-700">+250 kcal</button>
-          <button type="button" onclick="adjustModalProtein(15)" class="py-2 rounded-lg bg-zinc-800 text-xs font-semibold text-violet-300 active:bg-zinc-700">+15g Prot</button>
-          <button type="button" onclick="adjustModalProtein(30)" class="py-2 rounded-lg bg-zinc-800 text-xs font-semibold text-violet-300 active:bg-zinc-700">+30g Prot</button>
+          <button type="button" onclick="adjustModalKcal(100)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300 active:bg-zinc-300 dark:active:bg-zinc-700">+100 kcal</button>
+          <button type="button" onclick="adjustModalKcal(250)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300 active:bg-zinc-300 dark:active:bg-zinc-700">+250 kcal</button>
+          <button type="button" onclick="adjustModalProtein(15)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-violet-700 dark:text-violet-300 active:bg-zinc-300 dark:active:bg-zinc-700">+15g Prot</button>
+          <button type="button" onclick="adjustModalProtein(30)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-violet-700 dark:text-violet-300 active:bg-zinc-300 dark:active:bg-zinc-700">+30g Prot</button>
         </div>
 
         <div>
-          <label for="modal-meal-note" class="block text-xs font-medium text-zinc-400 mb-1">Öğün Notu</label>
+          <label for="modal-meal-note" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Öğün Notu</label>
           <input id="modal-meal-note" type="text" placeholder="Örn: 200g tavuk but, pilav..."
-            class="w-full bg-zinc-950 border border-zinc-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+            class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white outline-none" />
         </div>
       </div>
 
       <div class="flex gap-2">
-        <button type="button" onclick="resetModalFields()" class="px-4 py-3.5 rounded-xl bg-rose-500/15 text-xs font-bold text-rose-400">
+        <button type="button" onclick="resetModalFields()" class="px-4 py-3.5 rounded-xl bg-rose-500/15 text-xs font-bold text-rose-500">
           Sıfırla
         </button>
         <button onclick="saveMealModal()"
@@ -498,17 +541,17 @@
   </div>
 
   <!-- ALT NAVİGASYON BAR -->
-  <nav class="bottom-nav fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/80 px-6 pt-2.5">
+  <nav class="bottom-nav fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-200 dark:border-zinc-800/80 px-6 pt-2.5">
     <div class="max-w-md mx-auto flex items-center justify-around">
-      <button onclick="switchTab('daily')" id="nav-daily" class="nav-btn flex flex-col items-center gap-1 text-emerald-400">
+      <button onclick="switchTab('daily')" id="nav-daily" class="nav-btn flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400">
         <i data-lucide="flame" class="w-5 h-5"></i>
         <span class="text-[11px] font-semibold">Günlük</span>
       </button>
-      <button onclick="switchTab('weekly')" id="nav-weekly" class="nav-btn flex flex-col items-center gap-1 text-zinc-500">
+      <button onclick="switchTab('weekly')" id="nav-weekly" class="nav-btn flex flex-col items-center gap-1 text-zinc-400 dark:text-zinc-500">
         <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
         <span class="text-[11px] font-semibold">Haftalık & Kilo</span>
       </button>
-      <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-zinc-500">
+      <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-zinc-400 dark:text-zinc-500">
         <i data-lucide="settings" class="w-5 h-5"></i>
         <span class="text-[11px] font-semibold">Ayarlar</span>
       </button>
@@ -518,6 +561,8 @@
   <script>
     const STORAGE_KEY = 'fittakip_v1_data';
     const GEMINI_KEY_STORAGE = 'fittakip_gemini_api_key';
+    const THEME_STORAGE_KEY = 'nsy_theme_mode';
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
     
     const MEAL_DEFS = [
       { id: 'kahvalti', name: 'Kahvaltı', icon: '🍳' },
@@ -528,9 +573,11 @@
 
     let appData = {
       settings: {
-        trainingCalorieTarget: 2400,
-        restCalorieTarget: 2150,
-        dailyProteinTarget: 180,
+        autoCalculateByWeight: true,
+        currentWeight: 98.0,
+        trainingCalorieTarget: 2303,
+        restCalorieTarget: 2156,
+        dailyProteinTarget: 181,
         weeklyWorkoutTarget: 4
       },
       days: {},
@@ -542,6 +589,77 @@
     let selectedPhotoBase64 = null;
     let selectedPhotoMime = 'image/jpeg';
 
+    // ==================== ÖZEL "ÖNSOY" PNG İKON ÜRETİCİ (iOS PWA İÇİN) ====================
+    function generateAppleTouchIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // Arka plan
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // İç çerçeve vurgusu
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(28, 28, 456, 456);
+
+        // "Önsoy" ana yazı
+        ctx.fillStyle = '#10b981';
+        ctx.font = '900 112px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Önsoy', 256, 222);
+
+        // Ayırıcı çizgi
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.55)';
+        ctx.fillRect(136, 286, 240, 6);
+
+        // "NSY" alt başlık
+        ctx.fillStyle = '#f4f4f5';
+        ctx.font = '700 46px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText('N S Y', 256, 346);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const linkEl = document.getElementById('apple-icon-link');
+        if (linkEl) linkEl.href = pngUrl;
+      } catch (e) {
+        console.warn('İkon üretilemedi:', e);
+      }
+    }
+
+    // ==================== KARANLIK / AYDINLIK TEMA ====================
+    function applyTheme(mode) {
+      const html = document.documentElement;
+      const metaTheme = document.getElementById('meta-theme-color');
+      const iconEl = document.getElementById('theme-icon');
+
+      if (mode === 'light') {
+        html.classList.remove('dark');
+        if (metaTheme) metaTheme.setAttribute('content', '#f4f4f5');
+        if (iconEl) iconEl.setAttribute('data-lucide', 'moon');
+      } else {
+        html.classList.add('dark');
+        if (metaTheme) metaTheme.setAttribute('content', '#09090b');
+        if (iconEl) iconEl.setAttribute('data-lucide', 'sun');
+      }
+      localStorage.setItem(THEME_STORAGE_KEY, mode);
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+      applyTheme(saved);
+    }
+
+    // ==================== TARİH YARDIMCILARI ====================
     function getTodayStr() { return formatDateStr(new Date()); }
     function formatDateStr(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -555,12 +673,45 @@
       const yesterday = formatDateStr(new Date(Date.now() - 86400000));
       if (dateStr === today) return 'Bugün';
       if (dateStr === yesterday) return 'Dün';
-      return parseDateStr(dateStr).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', weekday: 'short' });
+      return parseDateStr(dateStr).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+    }
+
+    // ==================== KİLO BAZLI HESAPLAMA MOTORU ====================
+    function computeTargetsFromWeight(kg) {
+      const w = Math.max(40, Math.min(220, Number(kg) || 98.0));
+      return {
+        training: Math.round(w * 23.5),
+        rest: Math.round(w * 22.0),
+        protein: Math.round(w * 1.85)
+      };
+    }
+
+    function applyWeightToTargets(kg, silent = false) {
+      const w = parseFloat(kg);
+      if (!w || w < 40 || w > 220) return;
+      appData.settings.currentWeight = w;
+
+      if (appData.settings.autoCalculateByWeight) {
+        const calc = computeTargetsFromWeight(w);
+        appData.settings.trainingCalorieTarget = calc.training;
+        appData.settings.restCalorieTarget = calc.rest;
+        appData.settings.dailyProteinTarget = calc.protein;
+        if (!silent) {
+          showToast(`${w.toFixed(1)} kg → Ant: ${calc.training} | Din: ${calc.rest} kcal`);
+        }
+      }
+    }
+
+    function getLatestWeightKg() {
+      if (appData.weights && appData.weights.length > 0) {
+        return appData.weights[appData.weights.length - 1].kg;
+      }
+      return Number(appData.settings.currentWeight) || 98.0;
     }
 
     function getTargetForDay(dayObj) {
-      const trainTarget = Number(appData.settings.trainingCalorieTarget) || 2400;
-      const restTarget = Number(appData.settings.restCalorieTarget) || 2150;
+      const trainTarget = Number(appData.settings.trainingCalorieTarget) || 2303;
+      const restTarget = Number(appData.settings.restCalorieTarget) || 2156;
       return (dayObj && dayObj.workout === 'Dinlenme') ? restTarget : trainTarget;
     }
 
@@ -569,16 +720,28 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          const oldSingleTarget = parsed.settings?.dailyCalorieTarget;
+          const weightsArr = Array.isArray(parsed.weights) ? parsed.weights : [];
+          const baseWeight = weightsArr.length > 0
+            ? weightsArr[weightsArr.length - 1].kg
+            : (parsed.settings?.currentWeight || 98.0);
+
+          const autoCalc = parsed.settings?.autoCalculateByWeight !== undefined
+            ? Boolean(parsed.settings.autoCalculateByWeight)
+            : true;
+
+          const calc = computeTargetsFromWeight(baseWeight);
+
           appData = {
             settings: {
-              trainingCalorieTarget: parsed.settings?.trainingCalorieTarget || oldSingleTarget || 2400,
-              restCalorieTarget: parsed.settings?.restCalorieTarget || 2150,
-              dailyProteinTarget: parsed.settings?.dailyProteinTarget || 180,
+              autoCalculateByWeight: autoCalc,
+              currentWeight: baseWeight,
+              trainingCalorieTarget: autoCalc ? calc.training : (parsed.settings?.trainingCalorieTarget || 2303),
+              restCalorieTarget: autoCalc ? calc.rest : (parsed.settings?.restCalorieTarget || 2156),
+              dailyProteinTarget: autoCalc ? calc.protein : (parsed.settings?.dailyProteinTarget || 181),
               weeklyWorkoutTarget: parsed.settings?.weeklyWorkoutTarget || 4
             },
             days: parsed.days || {},
-            weights: Array.isArray(parsed.weights) ? parsed.weights : []
+            weights: weightsArr
           };
         }
       } catch (e) { console.error(e); }
@@ -621,19 +784,21 @@
       const day = ensureDayData(selectedDate);
       const isRestDay = day.workout === 'Dinlenme';
       const target = getTargetForDay(day);
-      const proteinTarget = Number(appData.settings.dailyProteinTarget) || 180;
+      const proteinTarget = Number(appData.settings.dailyProteinTarget) || 181;
+      const activeKg = getLatestWeightKg();
 
       document.getElementById('current-date-label').textContent = getTurkishDateLabel(selectedDate);
       document.getElementById('daily-target-display').textContent = target;
       document.getElementById('daily-protein-target-display').textContent = proteinTarget;
+      document.getElementById('active-weight-pill').textContent = `${activeKg.toFixed(1)} kg bazlı`;
 
       const modeBadge = document.getElementById('day-mode-badge');
       if (isRestDay) {
         modeBadge.textContent = 'Dinlenme Hedefi';
-        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/25';
+        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25';
       } else {
         modeBadge.textContent = 'Antrenman Hedefi';
-        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/25';
+        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25';
       }
 
       let totalIntake = 0;
@@ -651,23 +816,23 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.onclick = () => openMealModal(m.id);
-        card.className = 'w-full glass-card hover:border-zinc-700 active:scale-[0.99] rounded-2xl p-3.5 flex items-center justify-between text-left transition';
+        card.className = 'w-full glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 active:scale-[0.99] rounded-2xl p-3.5 flex items-center justify-between text-left transition shadow-xs';
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0 pr-2">
-            <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-lg shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-lg shrink-0">
               ${m.icon}
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-bold text-zinc-100">${m.name}</p>
-              <p class="text-xs text-zinc-400 truncate">${mealData.note ? escapeHtml(mealData.note) : 'Yazı veya fotoğrafla ekle...'}</p>
+              <p class="text-sm font-bold text-zinc-900 dark:text-zinc-100">${m.name}</p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">${mealData.note ? escapeHtml(mealData.note) : 'Fotoğraf veya yazıyla ekle...'}</p>
             </div>
           </div>
           <div class="text-right shrink-0">
             <div>
-              <span class="text-base font-extrabold ${kcal > 0 ? 'text-emerald-400' : 'text-zinc-500'}">${kcal}</span>
-              <span class="text-[10px] text-zinc-500">kcal</span>
+              <span class="text-base font-extrabold ${kcal > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400 dark:text-zinc-500'}">${kcal}</span>
+              <span class="text-[10px] text-zinc-400">kcal</span>
             </div>
-            <span class="block text-[11px] font-semibold ${prot > 0 ? 'text-violet-400' : 'text-zinc-600'}">${prot} g protein</span>
+            <span class="block text-[11px] font-semibold ${prot > 0 ? 'text-violet-600 dark:text-violet-400' : 'text-zinc-400 dark:text-zinc-600'}">${prot} g protein</span>
           </div>
         `;
         mealsContainer.appendChild(card);
@@ -685,14 +850,14 @@
       if (remaining >= 0) {
         remainingLabel.textContent = 'Kalan';
         remainingEl.textContent = remaining;
-        remainingEl.className = 'text-2xl font-bold text-emerald-400 mt-0.5';
+        remainingEl.className = 'text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5';
         progressEl.className = isRestDay
           ? 'h-full bg-sky-500 rounded-full transition-all duration-300'
           : 'h-full bg-emerald-500 rounded-full transition-all duration-300';
       } else {
         remainingLabel.textContent = 'Aşılan';
         remainingEl.textContent = `+${Math.abs(remaining)}`;
-        remainingEl.className = 'text-2xl font-bold text-rose-400 mt-0.5';
+        remainingEl.className = 'text-2xl font-bold text-rose-500 mt-0.5';
         progressEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
       }
 
@@ -703,10 +868,10 @@
       const protRemEl = document.getElementById('daily-protein-remaining');
       if (protRem > 0) {
         protRemEl.textContent = `${protRem} g kaldı`;
-        protRemEl.className = 'text-xs font-semibold text-violet-300';
+        protRemEl.className = 'text-xs font-semibold text-violet-600 dark:text-violet-300';
       } else {
         protRemEl.textContent = `Hedef tamamlandı (+${Math.abs(protRem)} g)`;
-        protRemEl.className = 'text-xs font-bold text-emerald-400';
+        protRemEl.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
       }
 
       const wCal = Number(day.weightCal) || 0;
@@ -721,26 +886,24 @@
       badge.textContent = day.workout || 'Seçilmedi';
       badge.className = day.workout
         ? (isRestDay
-            ? 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30'
-            : 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30')
-        : 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400';
+            ? 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30'
+            : 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30')
+        : 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400';
 
       document.querySelectorAll('.workout-btn').forEach(btn => {
         const isSelected = btn.dataset.workout === day.workout;
         if (isSelected) {
           btn.className = btn.dataset.workout === 'Dinlenme'
-            ? 'workout-btn py-3 px-3 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-sm font-bold text-sky-300 transition active:scale-95 flex items-center justify-center gap-2'
-            : 'workout-btn py-3 px-3 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-sm font-bold text-amber-300 transition active:scale-95 flex items-center justify-center gap-2';
+            ? 'workout-btn py-3 px-3 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-sm font-bold text-sky-700 dark:text-sky-300 transition active:scale-95 flex items-center justify-center gap-2'
+            : 'workout-btn py-3 px-3 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-sm font-bold text-amber-700 dark:text-amber-300 transition active:scale-95 flex items-center justify-center gap-2';
         } else {
-          btn.className = 'workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2';
+          btn.className = 'workout-btn py-3 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950/70 text-sm font-semibold text-zinc-700 dark:text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2';
         }
       });
     }
 
-    // ==================== GEMINI AI ENTEGRASYONU ====================
-    function getGeminiKey() {
-      return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
-    }
+    // ==================== GEMINI 3.5 FLASH-LITE ENTEGRASYONU ====================
+    function getGeminiKey() { return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); }
 
     function saveGeminiKey() {
       const val = document.getElementById('setting-gemini-key').value.trim();
@@ -760,40 +923,82 @@
       const key = getGeminiKey();
       if (key) {
         pill.textContent = 'Aktif';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
         document.getElementById('setting-gemini-key').value = key;
       } else {
         pill.textContent = 'Bağlı Değil';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400';
       }
     }
 
+    // Sağlam Fotoğraf İşleme (iPhone Safari Kamera & Galeri Uyumlu)
     function handlePhotoSelect(event) {
-      const file = event.target.files[0];
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        // Görseli tarayıcıda küçülterek hem hızlı hem kotasız gönder
-        const img = new Image();
-        img.onload = () => {
+
+      const labelEl = document.getElementById('photo-btn-label');
+      labelEl.textContent = 'İşleniyor...';
+
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+
+      img.onload = () => {
+        try {
           const canvas = document.createElement('canvas');
-          const maxDim = 800;
-          let w = img.width, h = img.height;
+          const maxDim = 900;
+          let w = img.naturalWidth || img.width || 800;
+          let h = img.naturalHeight || img.height || 800;
           if (w > maxDim || h > maxDim) {
             if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
             else { w = Math.round(w * maxDim / h); h = maxDim; }
           }
           canvas.width = w;
           canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
           selectedPhotoBase64 = dataUrl.split(',')[1];
           selectedPhotoMime = 'image/jpeg';
-          document.getElementById('ai-photo-preview-wrap').classList.remove('hidden');
-          document.getElementById('ai-photo-preview-wrap').classList.add('flex');
-          document.getElementById('photo-btn-label').textContent = 'Değiştir';
-        };
-        img.src = e.target.result;
+
+          document.getElementById('ai-photo-thumb').src = dataUrl;
+          const wrap = document.getElementById('ai-photo-preview-wrap');
+          wrap.classList.remove('hidden');
+          wrap.classList.add('flex');
+          labelEl.textContent = 'Değiştir';
+          showToast('Fotoğraf yüklendi');
+        } catch (err) {
+          // Canvas başarısız olursa doğrudan FileReader ile ham base64 oku
+          fallbackReadFile(file);
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        fallbackReadFile(file);
+      };
+
+      img.src = objectUrl;
+    }
+
+    function fallbackReadFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const res = e.target.result;
+        selectedPhotoBase64 = res.split(',')[1];
+        selectedPhotoMime = file.type || 'image/jpeg';
+        document.getElementById('ai-photo-thumb').src = res;
+        const wrap = document.getElementById('ai-photo-preview-wrap');
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+        document.getElementById('photo-btn-label').textContent = 'Değiştir';
+        showToast('Fotoğraf yüklendi');
+      };
+      reader.onerror = () => {
+        document.getElementById('photo-btn-label').textContent = 'Fotoğraf Çek / Seç';
+        alert('Fotoğraf okunamadı, lütfen tekrar deneyin.');
       };
       reader.readAsDataURL(file);
     }
@@ -801,8 +1006,10 @@
     function clearSelectedPhoto() {
       selectedPhotoBase64 = null;
       document.getElementById('ai-meal-photo').value = '';
-      document.getElementById('ai-photo-preview-wrap').classList.add('hidden');
-      document.getElementById('ai-photo-preview-wrap').classList.remove('flex');
+      document.getElementById('ai-photo-thumb').src = '';
+      const wrap = document.getElementById('ai-photo-preview-wrap');
+      wrap.classList.add('hidden');
+      wrap.classList.remove('flex');
       document.getElementById('photo-btn-label').textContent = 'Fotoğraf Çek / Seç';
     }
 
@@ -823,7 +1030,8 @@
         }
       };
 
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
@@ -838,41 +1046,52 @@
       return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
     }
 
+    function extractJsonSafe(text) {
+      const cleaned = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch {
+        const match = cleaned.match(/\{[\s\S]*\}/);
+        if (match) return JSON.parse(match[0]);
+        throw new Error('AI yanıtı okunamadı.');
+      }
+    }
+
     async function analyzeMealWithAI() {
       const promptText = document.getElementById('ai-meal-prompt').value.trim();
       if (!promptText && !selectedPhotoBase64) {
-        showToast('Yemek yazın veya fotoğraf seçin');
+        showToast('Yemek yazın veya fotoğraf çekin');
         return;
       }
 
       const btn = document.getElementById('btn-ai-analyze');
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span>Hesaplanıyor...</span>';
+      btn.innerHTML = '<span>Analiz ediliyor...</span>';
 
       try {
         const parts = [{
-          text: `Sen bir spor beslenmesi uzmanısın. Verilen yemek açıklamasını ve/veya tabak fotoğrafını analiz et, toplam kaloriyi (kcal) ve proteini (gram) gerçekçi Türkiye porsiyonlarına göre hesapla. Sadece şu JSON formatında yanıt ver: {"kcal": 550, "protein": 42, "ozet": "Kısa yemek özeti"}. Kullanıcı notu: "${promptText || 'Fotoğraftaki öğün'}"`
+          text: `Sen bir spor beslenmesi uzmanısın. Verilen tabak fotoğrafını ve/veya yemek açıklamasını analiz et. Porsiyonları tahmin ederek toplam kaloriyi (kcal) ve proteini (gram) hesapla. Sadece geçerli bir JSON nesnesi döndür: {"kcal": 550, "protein": 42, "ozet": "Kısa yemek özeti"}. Kullanıcı notu: "${promptText || 'Tabak fotoğrafındaki öğün'}"`
         }];
 
         if (selectedPhotoBase64) {
           parts.push({
-            inlineData: { mimeType: selectedPhotoMime, data: selectedPhotoBase64 }
+            inlineData: {
+              mimeType: selectedPhotoMime,
+              data: selectedPhotoBase64
+            }
           });
         }
 
         const rawText = await callGemini(parts, true);
         if (!rawText) return;
 
-        const parsed = JSON.parse(rawText);
+        const parsed = extractJsonSafe(rawText);
         document.getElementById('modal-meal-kcal').value = Math.round(Number(parsed.kcal) || 0);
         document.getElementById('modal-meal-protein').value = Math.round(Number(parsed.protein) || 0);
-        if (parsed.ozet) {
-          document.getElementById('modal-meal-note').value = parsed.ozet;
-        } else if (promptText) {
-          document.getElementById('modal-meal-note').value = promptText;
-        }
-        showToast('AI hesaplaması tamamlandı');
+        if (parsed.ozet) document.getElementById('modal-meal-note').value = parsed.ozet;
+        else if (promptText) document.getElementById('modal-meal-note').value = promptText;
+        showToast('Kalori ve protein hesaplandı!');
       } catch (e) {
         alert('Hesaplama hatası: ' + e.message);
       } finally {
@@ -885,7 +1104,8 @@
     async function askAiCoach() {
       const day = ensureDayData(selectedDate);
       const targetCal = getTargetForDay(day);
-      const targetProt = Number(appData.settings.dailyProteinTarget) || 180;
+      const targetProt = Number(appData.settings.dailyProteinTarget) || 181;
+      const activeKg = getLatestWeightKg();
 
       let intakeCal = 0, intakeProt = 0;
       const eatenList = [];
@@ -903,13 +1123,12 @@
       const box = document.getElementById('ai-coach-box');
       const btn = document.getElementById('btn-ai-coach');
 
-      // API anahtarı yoksa yerel akıllı öneri sun
       if (!getGeminiKey()) {
         box.classList.remove('hidden');
         if (remCal <= 0) {
-          box.textContent = `Günlük kalori hedefine ulaştın (${intakeCal}/${targetCal} kcal). Protein açığın ${Math.max(0, remProt)} g kaldıysa sade yağsız protein (örneğin 150 g haşlanmış tavuk göğsü veya 1 ölçek whey + su) tercih edebilirsin.`;
+          box.textContent = `Günlük kalori hedefine ulaştın (${intakeCal}/${targetCal} kcal). Protein açığın ${Math.max(0, remProt)} g kaldıysa yağsız protein tercih edebilirsin.`;
         } else {
-          box.textContent = `Kalan bütçen: ${remCal} kcal ve ${Math.max(0, remProt)} g protein.\nPratik öneri: ${remProt > 45 ? '200 g tavuk but kuşbaşı + 1 tam buğday lavaş + bol yeşillik (~520 kcal, ~46g protein)' : '1 kase süzme yoğurt + 1 muz + 20 g badem (~320 kcal, ~18g protein)'}. (Daha detaylı kişisel AI önerileri için Ayarlar sekmesinden ücretsiz Gemini API anahtarı ekleyebilirsin.)`;
+          box.textContent = `Kalan bütçen: ${remCal} kcal ve ${Math.max(0, remProt)} g protein.\nPratik öneri: ${remProt > 45 ? '200 g tavuk but kuşbaşı + 1 tam buğday lavaş + yeşillik (~520 kcal, ~46g protein)' : '1 kase süzme yoğurt + 1 muz + 20 g badem (~320 kcal, ~18g protein)'}.`;
         }
         return;
       }
@@ -919,11 +1138,11 @@
       box.textContent = 'Günlük makroların analiz ediliyor...';
 
       try {
-        const prompt = `Kullanıcı: İbrahim Önsoy (184 cm, 99 kg, hedefi kas koruyarak yağ yakmak, Push-Pull-Legs ağırlık antrenmanı yapıyor).
+        const prompt = `Kullanıcı: İbrahim Önsoy (184 cm, ${activeKg.toFixed(1)} kg, hedefi kas koruyarak yağ yakmak, Push-Pull-Legs ağırlık antrenmanı yapıyor).
 Bugünün durumu: ${day.workout || 'Henüz antrenman seçilmedi'}.
 Bugün yenilenler: ${eatenList.length ? eatenList.join('; ') : 'Henüz öğün girilmedi'}.
 Kalan kalori bütçesi: ${remCal} kcal. Kalan protein ihtiyacı: ${remProt} gram.
-Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf, tam buğday lavaş, yoğurt, ton balığı vb.) kalan bütçeye tam oturan 2 kısa ve net öğün alternatifi öner. Maksimum 4-5 cümle olsun, doğrudan madde madde yaz.`;
+Türkiye'de evde pratik hazırlanabilecek (tavuk but, yumurta, yulaf, tam buğday lavaş, yoğurt, ton balığı vb.) kalan bütçeye tam oturan 2 kısa ve net öğün alternatifi öner. Maksimum 4-5 cümle olsun, doğrudan madde madde yaz.`;
 
         const reply = await callGemini([{ text: prompt }], false);
         if (reply) box.textContent = reply.trim();
@@ -1021,7 +1240,7 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
     // ==================== HAFTALIK ÖZET & KİLO ====================
     function renderWeekly() {
       const workoutGoal = Number(appData.settings.weeklyWorkoutTarget) || 4;
-      const defaultTrainTarget = Number(appData.settings.trainingCalorieTarget) || 2400;
+      const defaultTrainTarget = Number(appData.settings.trainingCalorieTarget) || 2303;
 
       const last7 = [];
       for (let i = 6; i >= 0; i--) {
@@ -1079,20 +1298,20 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
         const barCol = document.createElement('div');
         barCol.className = 'flex-1 flex flex-col items-center gap-1 h-full justify-end';
         barCol.innerHTML = `
-          <span class="text-[9px] text-zinc-400 font-medium">${s.intake > 0 ? s.intake : ''}</span>
-          <div class="w-full bg-zinc-800/80 rounded-t-lg h-20 flex items-end overflow-hidden">
+          <span class="text-[9px] text-zinc-500 dark:text-zinc-400 font-medium">${s.intake > 0 ? s.intake : ''}</span>
+          <div class="w-full bg-zinc-200 dark:bg-zinc-800/80 rounded-t-lg h-20 flex items-end overflow-hidden">
             <div class="w-full ${overTarget ? 'bg-rose-500' : 'bg-emerald-500'} rounded-t-lg transition-all" style="height: ${heightPct}%"></div>
           </div>
-          <span class="text-[10px] font-semibold text-zinc-400">${dayShort}</span>
+          <span class="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">${dayShort}</span>
         `;
         barsContainer.appendChild(barCol);
 
         let icon = '·';
-        let cellStyle = 'bg-zinc-900 border-zinc-800 text-zinc-600';
-        if (s.workout.includes('İtiş')) { icon = '💪'; cellStyle = 'bg-amber-500/15 border-amber-500/40 text-amber-300'; }
-        else if (s.workout.includes('Çekiş')) { icon = '🦍'; cellStyle = 'bg-sky-500/15 border-sky-500/40 text-sky-300'; }
-        else if (s.workout.includes('Bacak')) { icon = '🦵'; cellStyle = 'bg-purple-500/15 border-purple-500/40 text-purple-300'; }
-        else if (s.workout === 'Dinlenme') { icon = '🔋'; cellStyle = 'bg-zinc-800/80 border-zinc-700 text-zinc-400'; }
+        let cellStyle = 'bg-zinc-100 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-400 dark:text-zinc-600';
+        if (s.workout.includes('İtiş')) { icon = '💪'; cellStyle = 'bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300'; }
+        else if (s.workout.includes('Çekiş')) { icon = '🦍'; cellStyle = 'bg-sky-500/15 border-sky-500/40 text-sky-700 dark:text-sky-300'; }
+        else if (s.workout.includes('Bacak')) { icon = '🦵'; cellStyle = 'bg-purple-500/15 border-purple-500/40 text-purple-700 dark:text-purple-300'; }
+        else if (s.workout === 'Dinlenme') { icon = '🔋'; cellStyle = 'bg-zinc-200 dark:bg-zinc-800/80 border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400'; }
 
         const dayCell = document.createElement('div');
         dayCell.className = `rounded-xl border py-2 flex flex-col items-center justify-center gap-1 ${cellStyle}`;
@@ -1114,10 +1333,10 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
       const statusBadge = document.getElementById('weekly-status-badge');
       if (totalIntake <= totalWeeklyTarget) {
         statusBadge.textContent = 'Başarılı';
-        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
       } else {
         statusBadge.textContent = 'Hedef Aşıldı';
-        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30';
       }
 
       document.getElementById('weekly-workout-goal-text').textContent = `${activeWorkoutDays} / ${workoutGoal} Gün`;
@@ -1130,7 +1349,7 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
       } else {
         entries.forEach(([name, count]) => {
           const pill = document.createElement('span');
-          pill.className = 'px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-200';
+          pill.className = 'px-3 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-800 dark:text-zinc-200';
           pill.textContent = `${count} ${name}`;
           summaryContainer.appendChild(pill);
         });
@@ -1142,7 +1361,7 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
     function addWeightEntry() {
       const input = document.getElementById('input-weight-kg');
       const kg = parseFloat(input.value);
-      if (!kg || kg < 30 || kg > 250) { showToast('Geçerli bir kilo girin'); return; }
+      if (!kg || kg < 40 || kg > 220) { showToast('Geçerli bir kilo girin'); return; }
 
       const today = getTodayStr();
       const existingIdx = appData.weights.findIndex(w => w.date === today);
@@ -1151,15 +1370,22 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
 
       appData.weights.sort((a, b) => a.date.localeCompare(b.date));
       input.value = '';
+
+      const latestKg = getLatestWeightKg();
+      applyWeightToTargets(latestKg, false);
+
       saveData();
       renderWeights();
-      showToast('Kilo kaydedildi');
+      renderDaily();
     }
 
     function deleteWeightEntry(dateStr) {
       appData.weights = appData.weights.filter(w => w.date !== dateStr);
+      const latestKg = getLatestWeightKg();
+      applyWeightToTargets(latestKg, true);
       saveData();
       renderWeights();
+      renderDaily();
     }
 
     function renderWeights() {
@@ -1172,9 +1398,9 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
       const weights = appData.weights;
 
       if (weights.length === 0) {
-        diffBadge.textContent = '-- kg';
+        diffBadge.textContent = `Baz: ${getLatestWeightKg().toFixed(1)} kg`;
         chartContainer.classList.add('hidden');
-        listEl.innerHTML = '<p class="text-xs text-zinc-500 text-center py-3">Henüz kilo kaydı eklenmedi.</p>';
+        listEl.innerHTML = '<p class="text-xs text-zinc-500 text-center py-3">Henüz tartım kaydı eklenmedi. Kilonu girdikçe kalori hedeflerin otomatik güncellenir.</p>';
         return;
       }
 
@@ -1183,10 +1409,10 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
         const sign = diff > 0 ? '+' : '';
         diffBadge.textContent = `Toplam: ${sign}${diff} kg`;
         diffBadge.className = diff <= 0
-          ? 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400'
-          : 'text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400';
+          ? 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+          : 'text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400';
       } else {
-        diffBadge.textContent = `${weights[0].kg} kg`;
+        diffBadge.textContent = `${weights[0].kg.toFixed(1)} kg`;
       }
 
       if (weights.length >= 2) {
@@ -1204,10 +1430,10 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
 
         const polyPoints = points.map(p => `${p.x},${p.y}`).join(' ');
         svg.innerHTML = `
-          <polyline fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+          <polyline fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
           ${points.map(p => `
-            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#09090b" stroke="#38bdf8" stroke-width="2.5" />
-            <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#e4e4e7" font-size="10" font-weight="bold">${p.kg}</text>
+            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#09090b" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#71717a" font-size="10" font-weight="bold">${p.kg}</text>
           `).join('')}
         `;
       } else {
@@ -1219,19 +1445,19 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
         let deltaHtml = '';
         if (prev) {
           const d = (w.kg - prev.kg).toFixed(1);
-          const color = d <= 0 ? 'text-emerald-400' : 'text-rose-400';
+          const color = d <= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500';
           deltaHtml = `<span class="text-xs font-semibold ${color}">(${d > 0 ? '+' : ''}${d})</span>`;
         }
 
         const dateFormatted = parseDateStr(w.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
         const row = document.createElement('div');
-        row.className = 'flex items-center justify-between bg-zinc-900/90 border border-zinc-800/70 rounded-xl px-3.5 py-2.5';
+        row.className = 'flex items-center justify-between bg-zinc-100 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800/70 rounded-xl px-3.5 py-2.5';
         row.innerHTML = `
           <div>
-            <p class="text-sm font-bold text-white">${w.kg.toFixed(1)} kg ${deltaHtml}</p>
-            <p class="text-[11px] text-zinc-400">${dateFormatted}</p>
+            <p class="text-sm font-bold text-zinc-900 dark:text-white">${w.kg.toFixed(1)} kg ${deltaHtml}</p>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">${dateFormatted}</p>
           </div>
-          <button onclick="deleteWeightEntry('${w.date}')" class="p-1.5 text-zinc-500 hover:text-rose-400">
+          <button onclick="deleteWeightEntry('${w.date}')" class="p-1.5 text-zinc-400 hover:text-rose-500">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         `;
@@ -1240,7 +1466,37 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
       lucide.createIcons();
     }
 
+    // ==================== AYARLAR YÖNETİMİ ====================
+    function toggleAutoCalc() {
+      appData.settings.autoCalculateByWeight = document.getElementById('setting-auto-calc').checked;
+      if (appData.settings.autoCalculateByWeight) recalculateFromCurrentWeight();
+      saveData();
+    }
+
+    function previewAutoTargetsFromInput() {
+      if (!document.getElementById('setting-auto-calc').checked) return;
+      const w = parseFloat(document.getElementById('setting-current-weight').value);
+      if (w >= 40 && w <= 220) {
+        const calc = computeTargetsFromWeight(w);
+        document.getElementById('setting-training-cal').value = calc.training;
+        document.getElementById('setting-rest-cal').value = calc.rest;
+        document.getElementById('setting-protein-target').value = calc.protein;
+      }
+    }
+
+    function recalculateFromCurrentWeight() {
+      const w = parseFloat(document.getElementById('setting-current-weight').value);
+      if (!w || w < 40 || w > 220) { showToast('Geçerli bir kilo girin'); return; }
+      const calc = computeTargetsFromWeight(w);
+      document.getElementById('setting-training-cal').value = calc.training;
+      document.getElementById('setting-rest-cal').value = calc.rest;
+      document.getElementById('setting-protein-target').value = calc.protein;
+      showToast(`${w.toFixed(1)} kg için hedefler hesaplandı`);
+    }
+
     function renderSettings() {
+      document.getElementById('setting-auto-calc').checked = appData.settings.autoCalculateByWeight;
+      document.getElementById('setting-current-weight').value = getLatestWeightKg().toFixed(1);
       document.getElementById('setting-training-cal').value = appData.settings.trainingCalorieTarget;
       document.getElementById('setting-rest-cal').value = appData.settings.restCalorieTarget;
       document.getElementById('setting-protein-target').value = appData.settings.dailyProteinTarget;
@@ -1249,12 +1505,16 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
     }
 
     function saveSettings() {
-      appData.settings.trainingCalorieTarget = Math.max(800, Number(document.getElementById('setting-training-cal').value) || 2400);
-      appData.settings.restCalorieTarget = Math.max(800, Number(document.getElementById('setting-rest-cal').value) || 2150);
-      appData.settings.dailyProteinTarget = Math.max(30, Number(document.getElementById('setting-protein-target').value) || 180);
+      const w = parseFloat(document.getElementById('setting-current-weight').value) || 98.0;
+      appData.settings.autoCalculateByWeight = document.getElementById('setting-auto-calc').checked;
+      appData.settings.currentWeight = w;
+      appData.settings.trainingCalorieTarget = Math.max(800, Number(document.getElementById('setting-training-cal').value) || 2303);
+      appData.settings.restCalorieTarget = Math.max(800, Number(document.getElementById('setting-rest-cal').value) || 2156);
+      appData.settings.dailyProteinTarget = Math.max(30, Number(document.getElementById('setting-protein-target').value) || 181);
       appData.settings.weeklyWorkoutTarget = Math.min(7, Math.max(1, Number(document.getElementById('setting-workout-target').value) || 4));
       saveData();
-      showToast('Hedefler güncellendi');
+      renderDaily();
+      showToast('Ayarlar ve hedefler kaydedildi');
     }
 
     function exportJSON() {
@@ -1262,7 +1522,7 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `fittakip-ibrahim-yedek-${getTodayStr()}.json`;
+      a.download = `nsy-onsoy-yedek-${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Yedek indirildi');
@@ -1296,8 +1556,8 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
         const navBtn = document.getElementById(`nav-${t}`);
         navBtn.className = (t === tabName)
-          ? 'nav-btn flex flex-col items-center gap-1 text-emerald-400'
-          : 'nav-btn flex flex-col items-center gap-1 text-zinc-500';
+          ? 'nav-btn flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400'
+          : 'nav-btn flex flex-col items-center gap-1 text-zinc-400 dark:text-zinc-500';
       });
 
       document.getElementById('date-nav').classList.toggle('hidden', tabName !== 'daily');
@@ -1342,7 +1602,7 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2000);
+      setTimeout(() => toast.classList.add('hidden'), 2600);
     }
 
     function escapeHtml(str) {
@@ -1350,6 +1610,8 @@ Türkiye'de öğrenci evinde pratik hazırlanabilecek (tavuk but, yumurta, yulaf
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      generateAppleTouchIcon();
+      initTheme();
       loadData();
       renderDaily();
       lucide.createIcons();
