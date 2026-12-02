@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NSY" />
-  <meta name="theme-color" content="#09090b" id="meta-theme-color" />
+  <meta name="theme-color" content="#07080f" id="meta-theme-color" />
   
-  <!-- Özel "Önsoy" Ana Ekran Uygulama İkonu (iOS PWA için PNG üretici + SVG) -->
-  <link id="apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='url(%23g)' fill-opacity='0.16' stroke='%2310b981' stroke-width='10'/%3E%3Ctext x='256' y='245' text-anchor='middle' fill='%2310b981' font-family='system-ui,-apple-system,sans-serif' font-weight='900' font-size='108' letter-spacing='-3'%3EÖnsoy%3C/text%3E%3Crect x='146' y='282' width='220' height='6' rx='3' fill='%2310b981' fill-opacity='0.6'/%3E%3Ctext x='256' y='345' text-anchor='middle' fill='%23f4f4f5' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='44' letter-spacing='10'%3ENSY FIT%3C/text%3E%3C/svg%3E" />
+  <!-- Profesyonel Gemini Gradyanlı "Önsoy" Ana Ekran İkonu -->
+  <link id="apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='20%25' cy='15%25' r='85%25'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='55%25' stop-color='%230b0d17'/%3E%3Cstop offset='100%25' stop-color='%2305060a'/%3E%3C/radialGradient%3E%3ClinearGradient id='gem' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3ClinearGradient id='strokeGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='0.65'/%3E%3Cstop offset='50%25' stop-color='%23818cf8' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23f472b6' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Crect x='26' y='26' width='460' height='460' rx='98' fill='none' stroke='url(%23strokeGrad)' stroke-width='6'/%3E%3Cpath d='M392 92 C392 114 402 124 424 124 C402 124 392 134 392 156 C392 134 382 124 360 124 C382 124 392 114 392 92 Z' fill='url(%23gem)'/%3E%3Ctext x='250' y='252' text-anchor='middle' fill='url(%23gem)' font-family='Georgia, -apple-system, BlinkMacSystemFont, serif' font-style='italic' font-weight='800' font-size='114' letter-spacing='-2'%3EÖnsoy%3C/text%3E%3Crect x='146' y='294' width='220' height='3' rx='1.5' fill='url(%23gem)' opacity='0.75'/%3E%3Ctext x='256' y='346' text-anchor='middle' fill='%23cbd5e1' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-weight='600' font-size='32' letter-spacing='14'%3ENSY%3C/text%3E%3C/svg%3E" />
 
   <title>NSY — İbrahim Önsoy</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -43,34 +43,62 @@
       margin: 0;
     }
     .glass-card {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .gemini-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gemini-border {
+      position: relative;
+      background: linear-gradient(145deg, rgba(30, 27, 75, 0.92), rgba(9, 11, 20, 0.98));
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      box-shadow: 0 4px 20px -4px rgba(129, 140, 248, 0.35);
     }
     .highlight-pulse {
       animation: pulseBorder 1.8s ease-out;
     }
     @keyframes pulseBorder {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); border-color: #10b981; }
-      70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); border-color: #10b981; }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.7); border-color: #818cf8; }
+      70% { box-shadow: 0 0 0 12px rgba(129, 140, 248, 0); border-color: #818cf8; }
+      100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); }
     }
   </style>
 </head>
-<body class="antialiased bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200 selection:bg-emerald-500 selection:text-zinc-950">
+<body class="antialiased bg-slate-100 text-zinc-900 dark:bg-[#07080f] dark:text-zinc-100 transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
 
   <!-- Üst Bilgi Barı -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80 px-3.5 py-2.5">
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-[#07080f]/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-indigo-950/70 px-3.5 py-2.5">
     <div class="max-w-md mx-auto flex items-center justify-between gap-1.5">
-      <!-- Sol: Özel "Önsoy" İkonu & NSY Başlığı -->
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-emerald-500/15 border border-emerald-500/40 flex flex-col items-center justify-center shrink-0 shadow-sm">
-          <span class="text-[10px] font-black tracking-tight text-emerald-400 leading-none">Önsoy</span>
-          <span class="text-[7px] font-bold tracking-widest text-zinc-300 mt-0.5 leading-none">NSY</span>
+      <!-- Sol: Profesyonel Gemini Gradyanlı "Önsoy" İkonu & NSY Başlığı -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="gemini-border w-11 h-11 rounded-2xl flex flex-col items-center justify-center shrink-0 relative overflow-hidden">
+          <!-- Sağ üst mini Gemini yıldızı -->
+          <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#miniGem)"/>
+            <defs>
+              <linearGradient id="miniGem" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="0.5" stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="gemini-text italic font-extrabold text-[12px] tracking-tight leading-none pr-0.5" style="font-family: Georgia, -apple-system, serif;">
+            Önsoy
+          </span>
+          <span class="w-6 h-[1.5px] rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-pink-400 my-0.5 opacity-80"></span>
+          <span class="text-[7px] font-bold tracking-[0.22em] text-slate-300 leading-none pl-0.5">
+            NSY
+          </span>
         </div>
+
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">NSY</h1>
-            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 truncate">
+            <h1 class="text-base font-black tracking-tight text-zinc-900 dark:text-white">NSY</h1>
+            <span class="text-[10px] font-semibold italic px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25 truncate">
               İbrahim Önsoy
             </span>
           </div>
@@ -81,11 +109,11 @@
       <!-- Sağ: Tema Butonu + Tarih Navigasyonu -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Tema Değiştir"
-          class="p-2 rounded-xl bg-zinc-200/80 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-500 transition active:scale-95">
+          class="p-2 rounded-xl bg-zinc-200/80 dark:bg-zinc-900/90 border border-zinc-300 dark:border-indigo-950/80 text-zinc-700 dark:text-indigo-300 hover:text-indigo-500 transition active:scale-95">
           <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
 
-        <div id="date-nav" class="flex items-center gap-0.5 bg-zinc-200/80 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl p-0.5">
+        <div id="date-nav" class="flex items-center gap-0.5 bg-zinc-200/80 dark:bg-zinc-900/90 border border-zinc-300 dark:border-indigo-950/80 rounded-xl p-0.5">
           <button onclick="changeDate(-1)" class="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white active:bg-zinc-300 dark:active:bg-zinc-800" aria-label="Önceki Gün">
             <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
           </button>
@@ -107,16 +135,16 @@
     <section id="tab-daily" class="space-y-5">
       
       <!-- Kalori & Protein Özet Kartı -->
-      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Kalori</span>
-                <span id="day-mode-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                <span id="day-mode-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25">
                   Antrenman Hedefi
                 </span>
-                <span id="active-weight-pill" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                <span id="active-weight-pill" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-200 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300">
                   98.0 kg bazlı
                 </span>
               </div>
@@ -127,12 +155,12 @@
             </div>
             <div class="text-right">
               <span id="remaining-label" class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Kalan</span>
-              <div id="daily-remaining" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">2303</div>
+              <div id="daily-remaining" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">2303</div>
             </div>
           </div>
 
           <div class="w-full h-2.5 bg-zinc-200 dark:bg-zinc-800/90 rounded-full overflow-hidden p-0.5">
-            <div id="calorie-progress" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div id="calorie-progress" class="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-pink-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
@@ -140,15 +168,15 @@
         <div class="space-y-2 pt-2 border-t border-zinc-200 dark:border-zinc-800/70">
           <div class="flex items-center justify-between">
             <div class="flex items-baseline gap-1.5">
-              <span class="text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider mr-1">Protein:</span>
+              <span class="text-xs font-semibold text-pink-600 dark:text-pink-400 uppercase tracking-wider mr-1">Protein:</span>
               <span id="daily-protein-intake" class="text-lg font-extrabold text-zinc-900 dark:text-white">0</span>
               <span class="text-xs text-zinc-500 dark:text-zinc-400">/ <span id="daily-protein-target-display">181</span> g</span>
             </div>
-            <span id="daily-protein-remaining" class="text-xs font-semibold text-violet-600 dark:text-violet-300">181 g kaldı</span>
+            <span id="daily-protein-remaining" class="text-xs font-semibold text-pink-600 dark:text-pink-300">181 g kaldı</span>
           </div>
 
           <div class="w-full h-2 bg-zinc-200 dark:bg-zinc-800/90 rounded-full overflow-hidden p-0.5">
-            <div id="protein-progress" class="h-full bg-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div id="protein-progress" class="h-full bg-gradient-to-r from-indigo-500 to-pink-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
@@ -173,11 +201,11 @@
         <!-- AI Akıllı Koç Önerisi Butonu -->
         <div class="pt-1">
           <button type="button" onclick="askAiCoach()" id="btn-ai-coach"
-            class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-500/15 to-emerald-500/15 hover:from-violet-500/25 hover:to-emerald-500/25 border border-violet-500/30 text-xs font-semibold text-zinc-800 dark:text-zinc-100 flex items-center justify-center gap-2 transition active:scale-98">
-            <i data-lucide="sparkles" class="w-4 h-4 text-violet-500 dark:text-violet-400"></i>
+            class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500/15 via-indigo-500/15 to-pink-500/15 hover:from-sky-500/25 hover:to-pink-500/25 border border-indigo-500/35 text-xs font-semibold text-zinc-800 dark:text-zinc-100 flex items-center justify-center gap-2 transition active:scale-98">
+            <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500 dark:text-indigo-400"></i>
             <span>Kalan Makroma Göre AI Öğün Öner</span>
           </button>
-          <div id="ai-coach-box" class="hidden mt-2.5 bg-zinc-100 dark:bg-zinc-950/90 border border-violet-500/30 rounded-xl p-3 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line"></div>
+          <div id="ai-coach-box" class="hidden mt-2.5 bg-zinc-100 dark:bg-zinc-950/90 border border-indigo-500/30 rounded-xl p-3 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line"></div>
         </div>
       </div>
 
@@ -185,7 +213,7 @@
       <div class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <h2 class="text-sm font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-            <i data-lucide="utensils" class="w-4 h-4 text-emerald-500"></i> Öğünler
+            <i data-lucide="utensils" class="w-4 h-4 text-indigo-500"></i> Öğünler
           </h2>
           <span class="text-xs text-zinc-500">Fotoğraf veya yazıyla ekle</span>
         </div>
@@ -194,7 +222,7 @@
       </div>
 
       <!-- Antrenman & Kardiyo Bölümü -->
-      <div id="workout-section" class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
+      <div id="workout-section" class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
             <i data-lucide="dumbbell" class="w-4 h-4 text-amber-500"></i> Antrenman & Kardiyo
@@ -248,13 +276,13 @@
     <!-- ==================== SEKME 2: HAFTALIK & KİLO ==================== -->
     <section id="tab-weekly" class="hidden space-y-5">
       
-      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-sm font-bold text-zinc-900 dark:text-white">Son 7 Gün Özeti</h2>
             <p id="weekly-date-range" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">-</p>
           </div>
-          <span id="weekly-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+          <span id="weekly-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30">
             Başarılı
           </span>
         </div>
@@ -279,11 +307,11 @@
 
         <div class="bg-zinc-100 dark:bg-zinc-950/70 rounded-xl px-3.5 py-2.5 border border-zinc-200 dark:border-zinc-800/70 flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+            <span class="w-2 h-2 rounded-full bg-pink-500"></span>
             <span class="text-xs font-medium text-zinc-700 dark:text-zinc-300">7 Günlük Toplam Protein</span>
           </div>
           <div class="text-right">
-            <span id="weekly-total-protein" class="text-sm font-extrabold text-violet-600 dark:text-violet-400">0 g</span>
+            <span id="weekly-total-protein" class="text-sm font-extrabold text-pink-600 dark:text-pink-400">0 g</span>
             <span id="weekly-avg-protein" class="text-[11px] text-zinc-500 dark:text-zinc-400 ml-1">(Ort: 0 g/gün)</span>
           </div>
         </div>
@@ -293,12 +321,12 @@
         </div>
       </div>
 
-      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 rounded-2xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
-            <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-500"></i> Haftalık Antrenmanlar
+            <i data-lucide="calendar-check" class="w-4 h-4 text-indigo-500"></i> Haftalık Antrenmanlar
           </h2>
-          <span id="weekly-workout-goal-text" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0 / 4 Gün</span>
+          <span id="weekly-workout-goal-text" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">0 / 4 Gün</span>
         </div>
 
         <div id="weekly-workout-summary" class="flex flex-wrap gap-2"></div>
@@ -306,7 +334,7 @@
       </div>
 
       <!-- Kilo Takibi Bölümü -->
-      <div id="weight-section" class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
+      <div id="weight-section" class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
@@ -323,7 +351,7 @@
           <input id="input-weight-kg" type="number" step="0.1" inputmode="decimal" placeholder="Örn: 97.6"
             class="flex-1 bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           <button onclick="addWeightEntry()"
-            class="bg-sky-500 hover:bg-sky-400 active:scale-95 text-zinc-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+            class="bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 active:scale-95 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
             Kaydet
           </button>
         </div>
@@ -341,10 +369,10 @@
     <section id="tab-settings" class="hidden space-y-5">
       
       <!-- Yapay Zeka (Gemini API) Ayarı -->
-      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-violet-500/30 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-indigo-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4 text-violet-500"></i> Yapay Zeka (Gemini 3.5 Flash-Lite)
+            <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i> Yapay Zeka (Gemini 3.5 Flash-Lite)
           </h2>
           <span id="ai-status-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">Bağlı Değil</span>
         </div>
@@ -353,37 +381,37 @@
         </p>
         <div class="flex gap-2">
           <input id="setting-gemini-key" type="password" placeholder="AIzaSy..."
-            class="flex-1 bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-zinc-900 dark:text-white outline-none" />
+            class="flex-1 bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-zinc-900 dark:text-white outline-none" />
           <button onclick="saveGeminiKey()"
-            class="bg-violet-500 hover:bg-violet-400 active:scale-95 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition">
+            class="bg-gradient-to-r from-indigo-500 to-pink-500 hover:opacity-95 active:scale-95 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition">
             Kaydet
           </button>
         </div>
       </div>
 
       <!-- Hedef Ayarları -->
-      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 rounded-2xl p-4 space-y-4 shadow-sm">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
-            <i data-lucide="target" class="w-4 h-4 text-emerald-500"></i> Kiloya Göre Hedef Motoru
+            <i data-lucide="target" class="w-4 h-4 text-sky-500"></i> Kiloya Göre Hedef Motoru
           </h2>
           <label class="inline-flex items-center gap-2 cursor-pointer">
-            <input id="setting-auto-calc" type="checkbox" checked onchange="toggleAutoCalc()" class="w-4 h-4 accent-emerald-500 rounded" />
-            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Otomatik</span>
+            <input id="setting-auto-calc" type="checkbox" checked onchange="toggleAutoCalc()" class="w-4 h-4 accent-indigo-500 rounded" />
+            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Otomatik</span>
           </label>
         </div>
 
         <div class="bg-zinc-100 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs text-zinc-600 dark:text-zinc-400">Güncel Baz Kilo (kg)</span>
-            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Ant: 23.5x | Din: 22x | Prot: 1.85x</span>
+            <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium">Ant: 23.5x | Din: 22x | Prot: 1.85x</span>
           </div>
           <div class="flex gap-2">
             <input id="setting-current-weight" type="number" step="0.1" inputmode="decimal" value="98.0"
               oninput="previewAutoTargetsFromInput()"
-              class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-base font-extrabold text-zinc-900 dark:text-white outline-none" />
+              class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-indigo-500 rounded-xl px-3.5 py-2 text-base font-extrabold text-zinc-900 dark:text-white outline-none" />
             <button type="button" onclick="recalculateFromCurrentWeight()"
-              class="px-3.5 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-xs font-bold text-emerald-600 dark:text-emerald-400 transition">
+              class="px-3.5 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-xs font-bold text-indigo-600 dark:text-indigo-400 transition">
               Hesapla
             </button>
           </div>
@@ -393,7 +421,7 @@
           <div>
             <label for="setting-training-cal" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Antrenman Günü Hedefi (kcal)</label>
             <input id="setting-training-cal" type="number" inputmode="numeric" value="2303"
-              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <div>
@@ -405,24 +433,24 @@
           <div>
             <label for="setting-protein-target" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Günlük Protein Hedefi (gram)</label>
             <input id="setting-protein-target" type="number" inputmode="numeric" value="181"
-              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-violet-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-pink-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <div>
             <label for="setting-workout-target" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Haftalık Antrenman Günü Hedefi</label>
             <input id="setting-workout-target" type="number" inputmode="numeric" min="1" max="7" value="4"
-              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <button onclick="saveSettings()"
-            class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-zinc-950 font-bold py-3 rounded-xl text-sm transition">
+            class="w-full bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 hover:opacity-95 active:scale-98 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-500/20">
             Ayarları ve Hedefleri Kaydet
           </button>
         </div>
       </div>
 
       <!-- Veri Yedekleme (JSON Export / Import) -->
-      <div class="glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4 shadow-sm">
+      <div class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 rounded-2xl p-4 space-y-4 shadow-sm">
         <div>
           <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
             <i data-lucide="database" class="w-4 h-4 text-sky-500"></i> Veri Yedekleme (JSON)
@@ -433,7 +461,7 @@
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="exportJSON()"
             class="flex items-center justify-center gap-2 bg-zinc-100 dark:bg-zinc-950 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95">
-            <i data-lucide="download" class="w-4 h-4 text-emerald-500"></i> Dışa Aktar
+            <i data-lucide="download" class="w-4 h-4 text-indigo-500"></i> Dışa Aktar
           </button>
 
           <label class="flex items-center justify-center gap-2 bg-zinc-100 dark:bg-zinc-950 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95 cursor-pointer">
@@ -449,7 +477,7 @@
 
   <!-- ÖĞÜN DÜZENLEME & AI ANALİZ MODALI -->
   <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/70 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 rounded-t-3xl p-5 space-y-4 pb-8 max-h-[92vh] overflow-y-auto shadow-2xl">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-indigo-950/80 rounded-t-3xl p-5 space-y-4 pb-8 max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span id="modal-meal-icon" class="text-xl">🍳</span>
@@ -461,27 +489,27 @@
       </div>
 
       <!-- AI Öğün Asistanı Alanı -->
-      <div class="bg-zinc-100 dark:bg-zinc-950/90 border border-violet-500/30 rounded-2xl p-3 space-y-2.5">
+      <div class="bg-zinc-100 dark:bg-zinc-950/90 border border-indigo-500/35 rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-bold text-violet-600 dark:text-violet-300 flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-500"></i> AI Kalori & Protein
+          <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i> AI Kalori & Protein
           </span>
           <label class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-[11px] font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-xs">
-            <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-500"></i>
+            <i data-lucide="camera" class="w-3.5 h-3.5 text-sky-500"></i>
             <span id="photo-btn-label">Fotoğraf Çek / Seç</span>
             <input id="ai-meal-photo" type="file" accept="image/*" onchange="handlePhotoSelect(event)" class="hidden" />
           </label>
         </div>
 
         <input id="ai-meal-prompt" type="text" placeholder="Örn: 200g tavuk but, 1 kase pilav, 1 bardak ayran"
-          class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-violet-500 rounded-xl px-3 py-2.5 text-xs text-zinc-900 dark:text-white outline-none" />
+          class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3 py-2.5 text-xs text-zinc-900 dark:text-white outline-none" />
 
         <!-- Seçilen Fotoğraf Önizlemesi -->
-        <div id="ai-photo-preview-wrap" class="hidden items-center justify-between bg-white dark:bg-zinc-900 p-2 rounded-xl border border-emerald-500/40">
+        <div id="ai-photo-preview-wrap" class="hidden items-center justify-between bg-white dark:bg-zinc-900 p-2 rounded-xl border border-indigo-500/40">
           <div class="flex items-center gap-2.5 min-w-0">
             <img id="ai-photo-thumb" src="" alt="Önizleme" class="w-11 h-11 rounded-lg object-cover border border-zinc-300 dark:border-zinc-700 shrink-0" />
             <div class="min-w-0">
-              <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold truncate">Fotoğraf hazır</p>
+              <p class="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold truncate">Fotoğraf hazır</p>
               <p class="text-[10px] text-zinc-500 truncate">Hesapla butonuna dokun</p>
             </div>
           </div>
@@ -489,7 +517,7 @@
         </div>
 
         <button type="button" onclick="analyzeMealWithAI()" id="btn-ai-analyze"
-          class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 active:scale-98 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+          class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 hover:opacity-95 active:scale-98 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
           <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Kalori ve Proteini Hesapla
         </button>
       </div>
@@ -500,26 +528,26 @@
           <div>
             <label for="modal-meal-kcal" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Kalori (kcal)</label>
             <input id="modal-meal-kcal" type="number" inputmode="numeric" placeholder="550"
-              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-zinc-900 dark:text-white outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-indigo-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-zinc-900 dark:text-white outline-none" />
           </div>
           <div>
-            <label for="modal-meal-protein" class="block text-xs font-medium text-violet-600 dark:text-violet-300 mb-1">Protein (g)</label>
+            <label for="modal-meal-protein" class="block text-xs font-medium text-pink-600 dark:text-pink-300 mb-1">Protein (g)</label>
             <input id="modal-meal-protein" type="number" inputmode="numeric" placeholder="45"
-              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-violet-600 dark:text-violet-300 outline-none" />
+              class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-pink-500 rounded-xl px-3.5 py-3 text-xl font-extrabold text-pink-600 dark:text-pink-300 outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" onclick="adjustModalKcal(100)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300 active:bg-zinc-300 dark:active:bg-zinc-700">+100 kcal</button>
-          <button type="button" onclick="adjustModalKcal(250)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300 active:bg-zinc-300 dark:active:bg-zinc-700">+250 kcal</button>
-          <button type="button" onclick="adjustModalProtein(15)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-violet-700 dark:text-violet-300 active:bg-zinc-300 dark:active:bg-zinc-700">+15g Prot</button>
-          <button type="button" onclick="adjustModalProtein(30)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-violet-700 dark:text-violet-300 active:bg-zinc-300 dark:active:bg-zinc-700">+30g Prot</button>
+          <button type="button" onclick="adjustModalKcal(100)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300 active:bg-zinc-300 dark:active:bg-zinc-700">+100 kcal</button>
+          <button type="button" onclick="adjustModalKcal(250)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300 active:bg-zinc-300 dark:active:bg-zinc-700">+250 kcal</button>
+          <button type="button" onclick="adjustModalProtein(15)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-pink-700 dark:text-pink-300 active:bg-zinc-300 dark:active:bg-zinc-700">+15g Prot</button>
+          <button type="button" onclick="adjustModalProtein(30)" class="py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-xs font-semibold text-pink-700 dark:text-pink-300 active:bg-zinc-300 dark:active:bg-zinc-700">+30g Prot</button>
         </div>
 
         <div>
           <label for="modal-meal-note" class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Öğün Notu</label>
           <input id="modal-meal-note" type="text" placeholder="Örn: 200g tavuk but, pilav..."
-            class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white outline-none" />
+            class="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 focus:border-indigo-500 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white outline-none" />
         </div>
       </div>
 
@@ -528,7 +556,7 @@
           Sıfırla
         </button>
         <button onclick="saveMealModal()"
-          class="flex-1 bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-zinc-950 font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-emerald-500/20">
+          class="flex-1 bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 hover:opacity-95 active:scale-98 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-indigo-500/20">
           Kaydet
         </button>
       </div>
@@ -536,14 +564,14 @@
   </div>
 
   <!-- BİLDİRİM TOAST -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-500 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-full shadow-xl">
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 text-white font-bold text-xs px-4 py-2.5 rounded-full shadow-xl">
     Kaydedildi
   </div>
 
   <!-- ALT NAVİGASYON BAR -->
-  <nav class="bottom-nav fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-200 dark:border-zinc-800/80 px-6 pt-2.5">
+  <nav class="bottom-nav fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#07080f]/95 backdrop-blur-lg border-t border-zinc-200 dark:border-indigo-950/70 px-6 pt-2.5">
     <div class="max-w-md mx-auto flex items-center justify-around">
-      <button onclick="switchTab('daily')" id="nav-daily" class="nav-btn flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400">
+      <button onclick="switchTab('daily')" id="nav-daily" class="nav-btn flex flex-col items-center gap-1 text-indigo-600 dark:text-indigo-400">
         <i data-lucide="flame" class="w-5 h-5"></i>
         <span class="text-[11px] font-semibold">Günlük</span>
       </button>
@@ -589,7 +617,7 @@
     let selectedPhotoBase64 = null;
     let selectedPhotoMime = 'image/jpeg';
 
-    // ==================== ÖZEL "ÖNSOY" PNG İKON ÜRETİCİ (iOS PWA İÇİN) ====================
+    // ==================== PROFESYONEL GEMİNİ GRADYANLI "ÖNSOY" İKON ÜRETİCİ ====================
     function generateAppleTouchIcon() {
       try {
         const canvas = document.createElement('canvas');
@@ -597,30 +625,70 @@
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
 
-        // Arka plan
-        ctx.fillStyle = '#09090b';
+        // 1. Derin Uzay / Indigo Radyal Arka Plan
+        const bgGrad = ctx.createRadialGradient(110, 90, 20, 256, 256, 440);
+        bgGrad.addColorStop(0, '#1e1b4b');
+        bgGrad.addColorStop(0.55, '#0b0d17');
+        bgGrad.addColorStop(1, '#05060a');
+        ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 512, 512);
 
-        // İç çerçeve vurgusu
-        ctx.strokeStyle = '#10b981';
-        ctx.lineWidth = 14;
-        ctx.strokeRect(28, 28, 456, 456);
+        // 2. İnce Glassmorphism İç Çerçeve
+        const borderGrad = ctx.createLinearGradient(0, 0, 512, 512);
+        borderGrad.addColorStop(0, 'rgba(56, 189, 248, 0.65)');
+        borderGrad.addColorStop(0.5, 'rgba(129, 140, 248, 0.3)');
+        borderGrad.addColorStop(1, 'rgba(244, 114, 182, 0.65)');
+        ctx.strokeStyle = borderGrad;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(24, 24, 464, 464, 96);
+        ctx.stroke();
 
-        // "Önsoy" ana yazı
-        ctx.fillStyle = '#10b981';
-        ctx.font = '900 112px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        // 3. Gemini İmza Gradyanı (Sky -> Indigo -> Pink)
+        const gemGrad = ctx.createLinearGradient(110, 170, 400, 320);
+        gemGrad.addColorStop(0, '#38bdf8');
+        gemGrad.addColorStop(0.5, '#818cf8');
+        gemGrad.addColorStop(1, '#f472b6');
+
+        // 4. Sağ Üst Köşe 4 Köşeli Gemini Sparkle Yıldızı
+        ctx.save();
+        ctx.translate(396, 118);
+        ctx.fillStyle = gemGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, -30);
+        ctx.quadraticCurveTo(0, 0, 30, 0);
+        ctx.quadraticCurveTo(0, 0, 0, 30);
+        ctx.quadraticCurveTo(0, 0, -30, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -30);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // 5. İtalik & Zarif "Önsoy" Ana Tipografi
+        ctx.save();
+        ctx.fillStyle = gemGrad;
+        ctx.shadowColor = 'rgba(129, 140, 248, 0.45)';
+        ctx.shadowBlur = 24;
+        ctx.font = 'italic 800 112px Georgia, "Times New Roman", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('Önsoy', 256, 222);
+        ctx.fillText('Önsoy', 252, 244);
+        ctx.restore();
 
-        // Ayırıcı çizgi
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.55)';
-        ctx.fillRect(136, 286, 240, 6);
+        // 6. İnce Işık Ayırıcı Çizgi
+        ctx.fillStyle = gemGrad;
+        ctx.globalAlpha = 0.8;
+        ctx.beginPath();
+        ctx.roundRect(146, 294, 220, 4, 2);
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
 
-        // "NSY" alt başlık
-        ctx.fillStyle = '#f4f4f5';
-        ctx.font = '700 46px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        ctx.fillText('N S Y', 256, 346);
+        // 7. Alt Monogram "N S Y"
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('N   S   Y', 256, 344);
 
         const pngUrl = canvas.toDataURL('image/png');
         const linkEl = document.getElementById('apple-icon-link');
@@ -638,11 +706,11 @@
 
       if (mode === 'light') {
         html.classList.remove('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#f4f4f5');
+        if (metaTheme) metaTheme.setAttribute('content', '#f1f5f9');
         if (iconEl) iconEl.setAttribute('data-lucide', 'moon');
       } else {
         html.classList.add('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#09090b');
+        if (metaTheme) metaTheme.setAttribute('content', '#07080f');
         if (iconEl) iconEl.setAttribute('data-lucide', 'sun');
       }
       localStorage.setItem(THEME_STORAGE_KEY, mode);
@@ -795,10 +863,10 @@
       const modeBadge = document.getElementById('day-mode-badge');
       if (isRestDay) {
         modeBadge.textContent = 'Dinlenme Hedefi';
-        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25';
+        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25';
       } else {
         modeBadge.textContent = 'Antrenman Hedefi';
-        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25';
+        modeBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25';
       }
 
       let totalIntake = 0;
@@ -816,7 +884,7 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.onclick = () => openMealModal(m.id);
-        card.className = 'w-full glass-card bg-white/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 active:scale-[0.99] rounded-2xl p-3.5 flex items-center justify-between text-left transition shadow-xs';
+        card.className = 'w-full glass-card bg-white/90 dark:bg-zinc-900/75 border border-zinc-200 dark:border-indigo-950/70 hover:border-indigo-500/50 active:scale-[0.99] rounded-2xl p-3.5 flex items-center justify-between text-left transition shadow-xs';
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0 pr-2">
             <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-lg shrink-0">
@@ -829,10 +897,10 @@
           </div>
           <div class="text-right shrink-0">
             <div>
-              <span class="text-base font-extrabold ${kcal > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400 dark:text-zinc-500'}">${kcal}</span>
+              <span class="text-base font-extrabold ${kcal > 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400 dark:text-zinc-500'}">${kcal}</span>
               <span class="text-[10px] text-zinc-400">kcal</span>
             </div>
-            <span class="block text-[11px] font-semibold ${prot > 0 ? 'text-violet-600 dark:text-violet-400' : 'text-zinc-400 dark:text-zinc-600'}">${prot} g protein</span>
+            <span class="block text-[11px] font-semibold ${prot > 0 ? 'text-pink-600 dark:text-pink-400' : 'text-zinc-400 dark:text-zinc-600'}">${prot} g protein</span>
           </div>
         `;
         mealsContainer.appendChild(card);
@@ -850,10 +918,10 @@
       if (remaining >= 0) {
         remainingLabel.textContent = 'Kalan';
         remainingEl.textContent = remaining;
-        remainingEl.className = 'text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5';
+        remainingEl.className = 'text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5';
         progressEl.className = isRestDay
-          ? 'h-full bg-sky-500 rounded-full transition-all duration-300'
-          : 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+          ? 'h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full transition-all duration-300'
+          : 'h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-pink-500 rounded-full transition-all duration-300';
       } else {
         remainingLabel.textContent = 'Aşılan';
         remainingEl.textContent = `+${Math.abs(remaining)}`;
@@ -868,7 +936,7 @@
       const protRemEl = document.getElementById('daily-protein-remaining');
       if (protRem > 0) {
         protRemEl.textContent = `${protRem} g kaldı`;
-        protRemEl.className = 'text-xs font-semibold text-violet-600 dark:text-violet-300';
+        protRemEl.className = 'text-xs font-semibold text-pink-600 dark:text-pink-300';
       } else {
         protRemEl.textContent = `Hedef tamamlandı (+${Math.abs(protRem)} g)`;
         protRemEl.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
@@ -923,7 +991,7 @@
       const key = getGeminiKey();
       if (key) {
         pill.textContent = 'Aktif';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30';
         document.getElementById('setting-gemini-key').value = key;
       } else {
         pill.textContent = 'Bağlı Değil';
@@ -931,7 +999,6 @@
       }
     }
 
-    // Sağlam Fotoğraf İşleme (iPhone Safari Kamera & Galeri Uyumlu)
     function handlePhotoSelect(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -968,7 +1035,6 @@
           labelEl.textContent = 'Değiştir';
           showToast('Fotoğraf yüklendi');
         } catch (err) {
-          // Canvas başarısız olursa doğrudan FileReader ile ham base64 oku
           fallbackReadFile(file);
         } finally {
           URL.revokeObjectURL(objectUrl);
@@ -1300,7 +1366,7 @@ Türkiye'de evde pratik hazırlanabilecek (tavuk but, yumurta, yulaf, tam buğda
         barCol.innerHTML = `
           <span class="text-[9px] text-zinc-500 dark:text-zinc-400 font-medium">${s.intake > 0 ? s.intake : ''}</span>
           <div class="w-full bg-zinc-200 dark:bg-zinc-800/80 rounded-t-lg h-20 flex items-end overflow-hidden">
-            <div class="w-full ${overTarget ? 'bg-rose-500' : 'bg-emerald-500'} rounded-t-lg transition-all" style="height: ${heightPct}%"></div>
+            <div class="w-full ${overTarget ? 'bg-rose-500' : 'bg-gradient-to-t from-sky-500 to-indigo-500'} rounded-t-lg transition-all" style="height: ${heightPct}%"></div>
           </div>
           <span class="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">${dayShort}</span>
         `;
@@ -1333,7 +1399,7 @@ Türkiye'de evde pratik hazırlanabilecek (tavuk but, yumurta, yulaf, tam buğda
       const statusBadge = document.getElementById('weekly-status-badge');
       if (totalIntake <= totalWeeklyTarget) {
         statusBadge.textContent = 'Başarılı';
-        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30';
       } else {
         statusBadge.textContent = 'Hedef Aşıldı';
         statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30';
@@ -1430,9 +1496,9 @@ Türkiye'de evde pratik hazırlanabilecek (tavuk but, yumurta, yulaf, tam buğda
 
         const polyPoints = points.map(p => `${p.x},${p.y}`).join(' ');
         svg.innerHTML = `
-          <polyline fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+          <polyline fill="none" stroke="#818cf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
           ${points.map(p => `
-            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#09090b" stroke="#0ea5e9" stroke-width="2.5" />
+            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#07080f" stroke="#38bdf8" stroke-width="2.5" />
             <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#71717a" font-size="10" font-weight="bold">${p.kg}</text>
           `).join('')}
         `;
@@ -1556,7 +1622,7 @@ Türkiye'de evde pratik hazırlanabilecek (tavuk but, yumurta, yulaf, tam buğda
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
         const navBtn = document.getElementById(`nav-${t}`);
         navBtn.className = (t === tabName)
-          ? 'nav-btn flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400'
+          ? 'nav-btn flex flex-col items-center gap-1 text-indigo-600 dark:text-indigo-400'
           : 'nav-btn flex flex-col items-center gap-1 text-zinc-400 dark:text-zinc-500';
       });
 
