@@ -72,10 +72,8 @@
   <!-- Üst Bilgi Barı -->
   <header class="sticky top-0 z-30 bg-white/85 dark:bg-[#07080f]/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-indigo-950/70 px-3.5 py-2.5">
     <div class="max-w-md mx-auto flex items-center justify-between gap-1.5">
-      <!-- Sol: Profesyonel Gemini Gradyanlı "Önsoy" İkonu & NSY Başlığı -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="gemini-border w-11 h-11 rounded-2xl flex flex-col items-center justify-center shrink-0 relative overflow-hidden">
-          <!-- Sağ üst mini Gemini yıldızı -->
           <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" viewBox="0 0 24 24" fill="none">
             <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#miniGem)"/>
             <defs>
@@ -215,7 +213,7 @@
           <h2 class="text-sm font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
             <i data-lucide="utensils" class="w-4 h-4 text-indigo-500"></i> Öğünler
           </h2>
-          <span class="text-xs text-zinc-500">Fotoğraf veya yazıyla ekle</span>
+          <span class="text-xs text-zinc-500">Etiket, fotoğraf veya yazıyla ekle</span>
         </div>
 
         <div id="meals-container" class="space-y-2.5"></div>
@@ -492,25 +490,33 @@
       <div class="bg-zinc-100 dark:bg-zinc-950/90 border border-indigo-500/35 rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i> AI Kalori & Protein
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i> AI Kalori & Etiket Okuyucu
           </span>
           <label class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-[11px] font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-xs">
             <i data-lucide="camera" class="w-3.5 h-3.5 text-sky-500"></i>
-            <span id="photo-btn-label">Fotoğraf Çek / Seç</span>
+            <span id="photo-btn-label">Tabak / Etiket Çek</span>
             <input id="ai-meal-photo" type="file" accept="image/*" onchange="handlePhotoSelect(event)" class="hidden" />
           </label>
         </div>
 
-        <input id="ai-meal-prompt" type="text" placeholder="Örn: 200g tavuk but, 1 kase pilav, 1 bardak ayran"
+        <input id="ai-meal-prompt" type="text" placeholder="Örn: 1 kutu mentos, veya 200g tavuk but + pilav"
           class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3 py-2.5 text-xs text-zinc-900 dark:text-white outline-none" />
+
+        <!-- Hızlı Miktar / Paket Etiketleri -->
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="appendPortionHint('1 tam paket / kutu')" class="px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 active:scale-95">+ Tam Paket / Kutu</button>
+          <button type="button" onclick="appendPortionHint('1 porsiyon')" class="px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 active:scale-95">+ 1 Porsiyon</button>
+          <button type="button" onclick="appendPortionHint('100 gram')" class="px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 active:scale-95">+ 100 gr</button>
+          <button type="button" onclick="appendPortionHint('200 gram')" class="px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 active:scale-95">+ 200 gr</button>
+        </div>
 
         <!-- Seçilen Fotoğraf Önizlemesi -->
         <div id="ai-photo-preview-wrap" class="hidden items-center justify-between bg-white dark:bg-zinc-900 p-2 rounded-xl border border-indigo-500/40">
           <div class="flex items-center gap-2.5 min-w-0">
             <img id="ai-photo-thumb" src="" alt="Önizleme" class="w-11 h-11 rounded-lg object-cover border border-zinc-300 dark:border-zinc-700 shrink-0" />
             <div class="min-w-0">
-              <p class="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold truncate">Fotoğraf hazır</p>
-              <p class="text-[10px] text-zinc-500 truncate">Hesapla butonuna dokun</p>
+              <p class="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold truncate">Görsel hazır</p>
+              <p class="text-[10px] text-zinc-500 truncate">Etiket veya tabak analiz edilecek</p>
             </div>
           </div>
           <button type="button" onclick="clearSelectedPhoto()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-[11px] text-rose-500 font-bold ml-2 shrink-0">Sil</button>
@@ -625,7 +631,6 @@
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
 
-        // 1. Derin Uzay / Indigo Radyal Arka Plan
         const bgGrad = ctx.createRadialGradient(110, 90, 20, 256, 256, 440);
         bgGrad.addColorStop(0, '#1e1b4b');
         bgGrad.addColorStop(0.55, '#0b0d17');
@@ -633,7 +638,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 512, 512);
 
-        // 2. İnce Glassmorphism İç Çerçeve
         const borderGrad = ctx.createLinearGradient(0, 0, 512, 512);
         borderGrad.addColorStop(0, 'rgba(56, 189, 248, 0.65)');
         borderGrad.addColorStop(0.5, 'rgba(129, 140, 248, 0.3)');
@@ -644,13 +648,11 @@
         ctx.roundRect(24, 24, 464, 464, 96);
         ctx.stroke();
 
-        // 3. Gemini İmza Gradyanı (Sky -> Indigo -> Pink)
         const gemGrad = ctx.createLinearGradient(110, 170, 400, 320);
         gemGrad.addColorStop(0, '#38bdf8');
         gemGrad.addColorStop(0.5, '#818cf8');
         gemGrad.addColorStop(1, '#f472b6');
 
-        // 4. Sağ Üst Köşe 4 Köşeli Gemini Sparkle Yıldızı
         ctx.save();
         ctx.translate(396, 118);
         ctx.fillStyle = gemGrad;
@@ -664,7 +666,6 @@
         ctx.fill();
         ctx.restore();
 
-        // 5. İtalik & Zarif "Önsoy" Ana Tipografi
         ctx.save();
         ctx.fillStyle = gemGrad;
         ctx.shadowColor = 'rgba(129, 140, 248, 0.45)';
@@ -675,7 +676,6 @@
         ctx.fillText('Önsoy', 252, 244);
         ctx.restore();
 
-        // 6. İnce Işık Ayırıcı Çizgi
         ctx.fillStyle = gemGrad;
         ctx.globalAlpha = 0.8;
         ctx.beginPath();
@@ -683,7 +683,6 @@
         ctx.fill();
         ctx.globalAlpha = 1.0;
 
-        // 7. Alt Monogram "N S Y"
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '600 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
         ctx.textAlign = 'center';
@@ -892,7 +891,7 @@
             </div>
             <div class="min-w-0">
               <p class="text-sm font-bold text-zinc-900 dark:text-zinc-100">${m.name}</p>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">${mealData.note ? escapeHtml(mealData.note) : 'Fotoğraf veya yazıyla ekle...'}</p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">${mealData.note ? escapeHtml(mealData.note) : 'Etiket, fotoğraf veya yazıyla ekle...'}</p>
             </div>
           </div>
           <div class="text-right shrink-0">
@@ -999,6 +998,13 @@
       }
     }
 
+    function appendPortionHint(hint) {
+      const input = document.getElementById('ai-meal-prompt');
+      const cur = input.value.trim();
+      input.value = cur ? `${cur} (${hint})` : hint;
+      input.focus();
+    }
+
     function handlePhotoSelect(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -1012,9 +1018,10 @@
       img.onload = () => {
         try {
           const canvas = document.createElement('canvas');
-          const maxDim = 900;
-          let w = img.naturalWidth || img.width || 800;
-          let h = img.naturalHeight || img.height || 800;
+          // Etiket üzerindeki küçük yazıların net okunabilmesi için 1400px çözünürlük
+          const maxDim = 1400;
+          let w = img.naturalWidth || img.width || 1000;
+          let h = img.naturalHeight || img.height || 1000;
           if (w > maxDim || h > maxDim) {
             if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
             else { w = Math.round(w * maxDim / h); h = maxDim; }
@@ -1024,7 +1031,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
           selectedPhotoBase64 = dataUrl.split(',')[1];
           selectedPhotoMime = 'image/jpeg';
 
@@ -1033,7 +1040,7 @@
           wrap.classList.remove('hidden');
           wrap.classList.add('flex');
           labelEl.textContent = 'Değiştir';
-          showToast('Fotoğraf yüklendi');
+          showToast('Görsel yüklendi');
         } catch (err) {
           fallbackReadFile(file);
         } finally {
@@ -1060,10 +1067,10 @@
         wrap.classList.remove('hidden');
         wrap.classList.add('flex');
         document.getElementById('photo-btn-label').textContent = 'Değiştir';
-        showToast('Fotoğraf yüklendi');
+        showToast('Görsel yüklendi');
       };
       reader.onerror = () => {
-        document.getElementById('photo-btn-label').textContent = 'Fotoğraf Çek / Seç';
+        document.getElementById('photo-btn-label').textContent = 'Tabak / Etiket Çek';
         alert('Fotoğraf okunamadı, lütfen tekrar deneyin.');
       };
       reader.readAsDataURL(file);
@@ -1076,7 +1083,7 @@
       const wrap = document.getElementById('ai-photo-preview-wrap');
       wrap.classList.add('hidden');
       wrap.classList.remove('flex');
-      document.getElementById('photo-btn-label').textContent = 'Fotoğraf Çek / Seç';
+      document.getElementById('photo-btn-label').textContent = 'Tabak / Etiket Çek';
     }
 
     async function callGemini(parts, jsonMode = false) {
@@ -1091,7 +1098,7 @@
       const body = {
         contents: [{ parts }],
         generationConfig: {
-          temperature: 0.2,
+          temperature: 0.1,
           ...(jsonMode ? { responseMimeType: "application/json" } : {})
         }
       };
@@ -1136,9 +1143,15 @@
       btn.innerHTML = '<span>Analiz ediliyor...</span>';
 
       try {
-        const parts = [{
-          text: `Sen bir spor beslenmesi uzmanısın. Verilen tabak fotoğrafını ve/veya yemek açıklamasını analiz et. Porsiyonları tahmin ederek toplam kaloriyi (kcal) ve proteini (gram) hesapla. Sadece geçerli bir JSON nesnesi döndür: {"kcal": 550, "protein": 42, "ozet": "Kısa yemek özeti"}. Kullanıcı notu: "${promptText || 'Tabak fotoğrafındaki öğün'}"`
-        }];
+        const systemInstruction = `Sen hassas bir spor beslenmesi ve ürün etiketi analiz uzmanısın.
+Kurallar:
+1. Eğer fotoğrafta ambalajlı bir ürün veya "Besin Değerleri / Nutrition Facts" tablosu varsa, üzerindeki 100g enerji (kcal) ve protein (g) değerini oku ve paketin toplam net ağırlığıyla (veya kullanıcının belirttiği miktarla) çarparak TAM PAKET toplamını hesapla. Tek adet küçük draje/parça olarak küçültme.
+2. Kullanıcı sadece marka/ürün adı yazdıysa (örneğin "mentos", "snickers", "eti form", "protein bar"), aksini belirtmedikçe 1 adet tekli şeker yerine 1 TAM RULO / 1 TAM PAKET standart Türkiye ambalajının toplam kalorisini baz al (örneğin 1 rulo/kutu Mentos ~145-181 kcal'dir, asla 10 kcal yazma).
+3. Tabak yemeği ise Türkiye porsiyon standartlarına göre gerçekçi gramaj ve kalori/protein tahmini yap.
+4. Sadece geçerli bir JSON döndür: {"kcal": 181, "protein": 0, "ozet": "1 kutu Mentos (tam paket)"}.
+Kullanıcı girişi: "${promptText || 'Görseldeki ürün veya öğün'}"`;
+
+        const parts = [{ text: systemInstruction }];
 
         if (selectedPhotoBase64) {
           parts.push({
