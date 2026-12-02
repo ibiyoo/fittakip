@@ -280,7 +280,7 @@
     <section id="tab-settings" class="hidden space-y-5">
       <div class="glass-card bg-white/90 dark:bg-zinc-900/75 border border-indigo-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i> Yapay Zeka (Gemini API)</h2>
+          <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i> Yapay Zeka (Gemini 3.5 Flash-Lite)</h2>
           <span id="ai-status-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">Bağlı Değil</span>
         </div>
         <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -442,8 +442,7 @@
     const STORAGE_KEY = 'fittakip_v1_data';
     const GEMINI_KEY_STORAGE = 'fittakip_gemini_api_key';
     const THEME_STORAGE_KEY = 'nsy_theme_mode';
-    // En hızlı yanıt veren Flash-Lite ve Flash modelleri
-    const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
     
     const MEAL_DEFS = [
       { id: 'kahvalti', name: 'Kahvaltı', icon: '🍳' },
@@ -754,7 +753,7 @@
       });
     }
 
-    // ==================== HIZLI GEMINI API (512PX + THINKING BUDGET: 0) ====================
+    // ==================== GEMINI 3.5 FLASH-LITE API ====================
     function getGeminiKey() {
       return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').replace(/\s+/g, '').trim();
     }
@@ -792,7 +791,6 @@
       input.focus();
     }
 
-    // Ultra hızlı 512px ve 0.60 JPEG sıkıştırma (~35-45 KB)
     function handlePhotoSelect(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -820,7 +818,7 @@
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.60);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
           selectedPhotoBase64 = dataUrl.split(',')[1];
           selectedPhotoMime = 'image/jpeg';
 
@@ -872,80 +870,40 @@
         throw new Error('İnternet bağlantınız yok.');
       }
 
-      const bodyStr = JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: {
-          temperature: 0.1,
-          maxOutputTokens: 256,
-          thinkingConfig: { thinkingBudget: 0 },
-          ...(jsonMode ? { responseMimeType: "application/json" } : {})
-        }
-      });
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
 
-      let lastError = null;
-
-      for (const modelName of GEMINI_MODELS) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: bodyStr,
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
-
-          if (!res.ok) {
-            const errJson = await res.json().catch(() => ({}));
-            const msg = errJson.error?.message || `HTTP ${res.status}`;
-            // thinkingConfig desteklemeyen eski model varyantı gelirse thinkingConfig olmadan tekrar dene
-            if (res.status === 400 && msg.toLowerCase().includes('thinking')) {
-              const fallbackRes = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{ parts }],
-                  generationConfig: {
-                    temperature: 0.1,
-                    maxOutputTokens: 256,
-                    ...(jsonMode ? { responseMimeType: "application/json" } : {})
-                  }
-                })
-              });
-              if (fallbackRes.ok) {
-                const fData = await fallbackRes.json();
-                const fText = fData.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                if (fText) return fText;
-              }
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              temperature: 0.1,
+              maxOutputTokens: 256,
+              ...(jsonMode ? { responseMimeType: "application/json" } : {})
             }
-            if (res.status === 404 || (res.status === 400 && msg.toLowerCase().includes('model'))) {
-              lastError = new Error(msg);
-              continue;
-            }
-            throw new Error(msg);
-          }
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
 
-          const data = await res.json();
-          const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (text) return text;
-        } catch (err) {
-          clearTimeout(timeoutId);
-          if (err.name === 'AbortError') {
-            lastError = new Error('Zaman aşımı (10 sn). Bağlantınızı kontrol edip tekrar deneyin.');
-            break;
-          } else if (err.message === 'Load failed' || err.message === 'Failed to fetch') {
-            lastError = new Error('Bağlantı kesildi (Load failed). İnternetinizi kontrol edip tekrar deneyin.');
-            break;
-          } else {
-            lastError = err;
-          }
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error?.message || `HTTP ${res.status}`);
         }
+
+        const data = await res.json();
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      } catch (err) {
+        clearTimeout(timeoutId);
+        if (err.name === 'AbortError') {
+          throw new Error('İstek zaman aşımına uğradı (15 sn). Tekrar deneyin.');
+        }
+        throw err;
       }
-
-      throw lastError || new Error('API yanıt vermedi');
     }
 
     function extractJsonSafe(text) {
@@ -969,7 +927,7 @@
       const btn = document.getElementById('btn-ai-analyze');
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span>Hızlı hesaplanıyor...</span>';
+      btn.innerHTML = '<span>Hesaplanıyor...</span>';
 
       try {
         const systemInstruction = `Spor beslenmesi ve ürün etiketi uzmanısın.
