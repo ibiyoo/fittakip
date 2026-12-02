@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  
+  <!-- iOS PWA (Ana Ekrana Ekle) Ayarları -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FitTakip" />
+  <meta name="theme-color" content="#09090b" />
+  
+  <!-- Uygulama İkonu (SVG Data URI) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2310b981'/%3E%3Cpath d='M160 256h192M128 208v96M384 208v96M96 224v64M416 224v64' stroke='%2309090b' stroke-width='36' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <title>FitTakip — Beslenme & Antrenman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 20px);
+      --sab: env(safe-area-inset-bottom, 20px);
+    }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      padding-top: var(--sat);
+      padding-bottom: calc(84px + var(--sab));
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .bottom-nav {
+      padding-bottom: max(12px, var(--sab));
+    }
+    /* Sayı inputlarındaki okları gizle */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .glass-card {
+      background: rgba(24, 24, 27, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(63, 63, 70, 0.45);
+    }
+    .highlight-pulse {
+      animation: pulseBorder 1.8s ease-out;
+    }
+    @keyframes pulseBorder {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); border-color: #10b981; }
+      70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); border-color: #10b981; }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-zinc-950">
+
+  <!-- Üst Bilgi Barı (Tarih Seçici) -->
+  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-zinc-100">FitTakip</h1>
+          <p id="header-subtitle" class="text-[11px] text-zinc-400">Günlük Özet</p>
+        </div>
+      </div>
+
+      <!-- Tarih Navigasyonu -->
+      <div id="date-nav" class="flex items-center gap-1 bg-zinc-900 border border-zinc-800 rounded-xl p-1">
+        <button onclick="changeDate(-1)" class="p-1.5 rounded-lg text-zinc-400 hover:text-white active:bg-zinc-800" aria-label="Önceki Gün">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button onclick="resetToToday()" id="current-date-label" class="px-2.5 py-1 text-xs font-semibold text-zinc-200 min-w-[92px] text-center">
+          Bugün
+        </button>
+        <button onclick="changeDate(1)" class="p-1.5 rounded-lg text-zinc-400 hover:text-white active:bg-zinc-800" aria-label="Sonraki Gün">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
+
+    <!-- ==================== SEKME 1: GÜNLÜK ==================== -->
+    <section id="tab-daily" class="space-y-5">
+      
+      <!-- Kalori Özet Kartı -->
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Alınan Kalori</span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span id="daily-intake" class="text-3xl font-extrabold text-white">0</span>
+              <span class="text-sm text-zinc-400">/ <span id="daily-target-display">2500</span> kcal</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span id="remaining-label" class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Kalan</span>
+            <div id="daily-remaining" class="text-2xl font-bold text-emerald-400 mt-0.5">2500</div>
+          </div>
+        </div>
+
+        <!-- İlerleme Çubuğu -->
+        <div class="w-full h-3 bg-zinc-800/90 rounded-full overflow-hidden p-0.5">
+          <div id="calorie-progress" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Alt Metrikler: Yakılan & Net Kalori -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-zinc-800/80">
+          <div class="bg-zinc-900/80 rounded-xl p-2.5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-zinc-400">Spor Yakımı</p>
+              <p id="daily-burned" class="text-sm font-bold text-amber-400">0 kcal</p>
+            </div>
+            <i data-lucide="zap" class="w-4 h-4 text-amber-400/70"></i>
+          </div>
+          <div class="bg-zinc-900/80 rounded-xl p-2.5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-zinc-400">Net Kalori</p>
+              <p id="daily-net" class="text-sm font-bold text-sky-400">0 kcal</p>
+            </div>
+            <i data-lucide="activity" class="w-4 h-4 text-sky-400/70"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Öğünler Bölümü -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-semibold text-zinc-300 flex items-center gap-1.5">
+            <i data-lucide="utensils" class="w-4 h-4 text-emerald-400"></i> Öğünler
+          </h2>
+          <span class="text-xs text-zinc-500">Düzenlemek için dokun</span>
+        </div>
+
+        <div id="meals-container" class="space-y-2.5">
+          <!-- Öğün kartları JS ile oluşturulacak -->
+        </div>
+      </div>
+
+      <!-- Antrenman & Kardiyo Bölümü -->
+      <div id="workout-section" class="glass-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-zinc-200 flex items-center gap-1.5">
+            <i data-lucide="dumbbell" class="w-4 h-4 text-amber-400"></i> Antrenman & Kardiyo
+          </h2>
+          <span id="workout-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Seçilmedi</span>
+        </div>
+
+        <!-- Tek Dokunuş Antrenman Butonları -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="selectWorkout('İtiş (Push)')" data-workout="İtiş (Push)"
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            <span>💪</span> İtiş (Push)
+          </button>
+          <button type="button" onclick="selectWorkout('Çekiş (Pull)')" data-workout="Çekiş (Pull)"
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            <span>🦍</span> Çekiş (Pull)
+          </button>
+          <button type="button" onclick="selectWorkout('Bacak (Legs)')" data-workout="Bacak (Legs)"
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            <span>🦵</span> Bacak (Legs)
+          </button>
+          <button type="button" onclick="selectWorkout('Dinlenme')" data-workout="Dinlenme"
+            class="workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2">
+            <span>🔋</span> Dinlenme
+          </button>
+        </div>
+
+        <!-- Yakılan Kalori Kutucukları -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1">
+            <label for="input-weight-cal" class="block text-[11px] font-medium text-zinc-400">Ağırlık Yakımı (kcal)</label>
+            <div class="relative">
+              <input id="input-weight-cal" type="number" inputmode="numeric" placeholder="0"
+                oninput="updateBurnedCalories()"
+                class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-base font-bold text-white outline-none transition" />
+              <span class="absolute right-3 top-3 text-xs text-zinc-500">kcal</span>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label for="input-cardio-cal" class="block text-[11px] font-medium text-zinc-400">Kardiyo Yakımı (kcal)</label>
+            <div class="relative">
+              <input id="input-cardio-cal" type="number" inputmode="numeric" placeholder="0"
+                oninput="updateBurnedCalories()"
+                class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-base font-bold text-white outline-none transition" />
+              <span class="absolute right-3 top-3 text-xs text-zinc-500">kcal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SEKME 2: HAFTALIK & KİLO ==================== -->
+    <section id="tab-weekly" class="hidden space-y-5">
+      
+      <!-- Son 7 Gün Kalori Özeti Kartı -->
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">Son 7 Gün Özeti</h2>
+            <p id="weekly-date-range" class="text-xs text-zinc-400 mt-0.5">-</p>
+          </div>
+          <span id="weekly-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            Başarılı
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-zinc-900/90 rounded-xl p-3 border border-zinc-800/70">
+            <p class="text-[11px] text-zinc-400">Alınan</p>
+            <p id="weekly-total-intake" class="text-base font-extrabold text-white mt-0.5">0</p>
+            <p class="text-[10px] text-zinc-500">kcal</p>
+          </div>
+          <div class="bg-zinc-900/90 rounded-xl p-3 border border-zinc-800/70">
+            <p class="text-[11px] text-zinc-400">Yakılan</p>
+            <p id="weekly-total-burned" class="text-base font-extrabold text-amber-400 mt-0.5">0</p>
+            <p class="text-[10px] text-zinc-500">kcal</p>
+          </div>
+          <div class="bg-zinc-900/90 rounded-xl p-3 border border-zinc-800/70">
+            <p class="text-[11px] text-zinc-400">7G Hedef</p>
+            <p id="weekly-target-kcal" class="text-base font-extrabold text-zinc-300 mt-0.5">0</p>
+            <p class="text-[10px] text-zinc-500">kcal</p>
+          </div>
+        </div>
+
+        <!-- Günlük Çubuk Grafik (Son 7 Gün) -->
+        <div class="pt-2">
+          <div class="flex items-end justify-between gap-1.5 h-28 px-1" id="weekly-bars">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Haftalık Antrenman Dağılımı -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-400"></i> Haftalık Antrenmanlar
+          </h2>
+          <span id="weekly-workout-goal-text" class="text-xs font-semibold text-emerald-400">0 / 4 Gün</span>
+        </div>
+
+        <div id="weekly-workout-summary" class="flex flex-wrap gap-2">
+          <!-- JS ile rozetler gelecek -->
+        </div>
+
+        <div id="weekly-workout-days" class="grid grid-cols-7 gap-1 pt-1">
+          <!-- 7 günlük mini takvim -->
+        </div>
+      </div>
+
+      <!-- Kilo Takibi Bölümü -->
+      <div id="weight-section" class="glass-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+              <i data-lucide="scale" class="w-4 h-4 text-sky-400"></i> Kilo Takibi
+            </h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Haftalık tartım kaydı ve değişim</p>
+          </div>
+          <div id="weight-diff-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300">
+            -- kg
+          </div>
+        </div>
+
+        <!-- Yeni Kilo Girişi -->
+        <div class="flex gap-2">
+          <input id="input-weight-kg" type="number" step="0.1" inputmode="decimal" placeholder="Örn: 98.4"
+            class="flex-1 bg-zinc-900 border border-zinc-800 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-base font-bold text-white outline-none" />
+          <button onclick="addWeightEntry()"
+            class="bg-sky-500 hover:bg-sky-400 active:scale-95 text-zinc-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+            Kaydet
+          </button>
+        </div>
+
+        <!-- Basit SVG Kilo Grafiği -->
+        <div id="weight-chart-container" class="bg-zinc-900/70 rounded-xl p-3 border border-zinc-800/60 hidden">
+          <svg id="weight-svg" class="w-full h-28 overflow-visible" viewBox="0 0 300 90"></svg>
+        </div>
+
+        <!-- Kilo Geçmişi Listesi -->
+        <div id="weight-list" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SEKME 3: AYARLAR & YEDEK ==================== -->
+    <section id="tab-settings" class="hidden space-y-5">
+      
+      <!-- Hedef Ayarları -->
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+          <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i> Günlük & Haftalık Hedefler
+        </h2>
+
+        <div class="space-y-3">
+          <div>
+            <label for="setting-cal-target" class="block text-xs font-medium text-zinc-400 mb-1">Günlük Hedef Kalori (kcal)</label>
+            <input id="setting-cal-target" type="number" inputmode="numeric" value="2500"
+              class="w-full bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-white outline-none" />
+          </div>
+
+          <div>
+            <label for="setting-workout-target" class="block text-xs font-medium text-zinc-400 mb-1">Haftalık Antrenman Günü Hedefi</label>
+            <input id="setting-workout-target" type="number" inputmode="numeric" min="1" max="7" value="4"
+              class="w-full bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-base font-bold text-white outline-none" />
+          </div>
+
+          <button onclick="saveSettings()"
+            class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-zinc-950 font-bold py-3 rounded-xl text-sm transition">
+            Hedefleri Kaydet
+          </button>
+        </div>
+      </div>
+
+      <!-- Veri Yedekleme (JSON Export / Import) -->
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <div>
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="database" class="w-4 h-4 text-sky-400"></i> Veri Yedekleme (JSON)
+          </h2>
+          <p class="text-xs text-zinc-400 mt-1">Veriler cihazında saklanır. Telefon değiştirirken veya tarayıcı önbelleğini temizlemeden önce yedek al.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="exportJSON()"
+            class="flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95">
+            <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i> Dışa Aktar
+          </button>
+
+          <label class="flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 font-semibold py-3 px-3 rounded-xl text-xs transition active:scale-95 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4 text-sky-400"></i> İçe Aktar
+            <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- iPhone Kestirmeler (Shortcuts) Rehberi -->
+      <div class="glass-card rounded-2xl p-4 space-y-2.5">
+        <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+          <i data-lucide="smartphone" class="w-4 h-4 text-amber-400"></i> iPhone Kestirmeler URL Parametreleri
+        </h2>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          Kestirmeler uygulamasında otomasyon kurarken site adresinin sonuna aşağıdaki parametreleri ekleyerek doğrudan ilgili kutuyu açabilirsin:
+        </p>
+        <div class="bg-zinc-950 rounded-xl p-3 border border-zinc-800/80 space-y-1.5 text-xs font-mono text-emerald-400">
+          <div>?ekle=kahvalti</div>
+          <div>?ekle=ogle</div>
+          <div>?ekle=aksam</div>
+          <div>?ekle=ara</div>
+          <div>?ekle=spor</div>
+          <div>?ekle=kilo</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ÖĞÜN DÜZENLEME MODALI (Alt Çekmece / Bottom Sheet) -->
+  <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-zinc-900 border-t border-zinc-800 rounded-t-3xl p-5 space-y-4 animate-slide-up pb-8">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modal-meal-icon" class="text-xl">🍳</span>
+          <h3 id="modal-meal-title" class="text-base font-bold text-white">Kahvaltı</h3>
+        </div>
+        <button onclick="closeMealModal()" class="p-2 rounded-full bg-zinc-800 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="modal-meal-kcal" class="block text-xs font-medium text-zinc-400 mb-1">Kalori (kcal)</label>
+          <input id="modal-meal-kcal" type="number" inputmode="numeric" placeholder="Örn: 550"
+            class="w-full bg-zinc-950 border border-zinc-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-xl font-extrabold text-white outline-none" />
+        </div>
+
+        <!-- Hızlı Kalori Ekleme Butonları -->
+        <div class="flex gap-2">
+          <button type="button" onclick="adjustModalKcal(100)" class="flex-1 py-2 rounded-lg bg-zinc-800 text-xs font-semibold text-zinc-300 active:bg-zinc-700">+100</button>
+          <button type="button" onclick="adjustModalKcal(250)" class="flex-1 py-2 rounded-lg bg-zinc-800 text-xs font-semibold text-zinc-300 active:bg-zinc-700">+250</button>
+          <button type="button" onclick="adjustModalKcal(500)" class="flex-1 py-2 rounded-lg bg-zinc-800 text-xs font-semibold text-zinc-300 active:bg-zinc-700">+500</button>
+          <button type="button" onclick="document.getElementById('modal-meal-kcal').value = ''" class="px-3 py-2 rounded-lg bg-rose-500/15 text-xs font-semibold text-rose-400">Sıfırla</button>
+        </div>
+
+        <div>
+          <label for="modal-meal-note" class="block text-xs font-medium text-zinc-400 mb-1">Öğün Notu</label>
+          <input id="modal-meal-note" type="text" placeholder="Örn: Yulaf, süt, granola, 1 muz..."
+            class="w-full bg-zinc-950 border border-zinc-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+        </div>
+      </div>
+
+      <button onclick="saveMealModal()"
+        class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-zinc-950 font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-emerald-500/20">
+        Kaydet
+      </button>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-500 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-full shadow-xl">
+    Kaydedildi
+  </div>
+
+  <!-- ALT NAVİGASYON BAR -->
+  <nav class="bottom-nav fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/80 px-6 pt-2.5">
+    <div class="max-w-md mx-auto flex items-center justify-around">
+      <button onclick="switchTab('daily')" id="nav-daily" class="nav-btn flex flex-col items-center gap-1 text-emerald-400">
+        <i data-lucide="flame" class="w-5 h-5"></i>
+        <span class="text-[11px] font-semibold">Günlük</span>
+      </button>
+      <button onclick="switchTab('weekly')" id="nav-weekly" class="nav-btn flex flex-col items-center gap-1 text-zinc-500">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        <span class="text-[11px] font-semibold">Haftalık & Kilo</span>
+      </button>
+      <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-zinc-500">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+        <span class="text-[11px] font-semibold">Ayarlar</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // ==================== VERİ YAPISI VE VARSAYILANLAR ====================
+    const STORAGE_KEY = 'fittakip_v1_data';
+    
+    const MEAL_DEFS = [
+      { id: 'kahvalti', name: 'Kahvaltı', icon: '🍳' },
+      { id: 'ogle', name: 'Öğle Yemeği', icon: '🍗' },
+      { id: 'aksam', name: 'Akşam Yemeği', icon: '🥗' },
+      { id: 'ara', name: 'Ara Öğün', icon: '🍌' }
+    ];
+
+    let appData = {
+      settings: {
+        dailyCalorieTarget: 2500,
+        weeklyWorkoutTarget: 4
+      },
+      days: {}, // "YYYY-MM-DD": { meals: { kahvalti: {kcal, note}, ... }, workout: "", weightCal: 0, cardioCal: 0 }
+      weights: [] // [{ date: "YYYY-MM-DD", kg: 99.0 }]
+    };
+
+    let selectedDate = getTodayStr();
+    let activeMealId = null;
+
+    // ==================== YARDIMCI TARİH FONKSİYONLARI ====================
+    function getTodayStr() {
+      const now = new Date();
+      return formatDateStr(now);
+    }
+
+    function formatDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getTurkishDateLabel(dateStr) {
+      const today = getTodayStr();
+      const yesterday = formatDateStr(new Date(Date.now() - 86400000));
+      if (dateStr === today) return 'Bugün';
+      if (dateStr === yesterday) return 'Dün';
+      const d = parseDateStr(dateStr);
+      return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', weekday: 'short' });
+    }
+
+    // ==================== LOCALSTORAGE YÖNETİMİ ====================
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData = {
+            settings: { ...appData.settings, ...(parsed.settings || {}) },
+            days: parsed.days || {},
+            weights: Array.isArray(parsed.weights) ? parsed.weights : []
+          };
+        }
+      } catch (e) {
+        console.error('Veri okuma hatası:', e);
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function ensureDayData(dateStr) {
+      if (!appData.days[dateStr]) {
+        appData.days[dateStr] = {
+          meals: {
+            kahvalti: { kcal: 0, note: '' },
+            ogle: { kcal: 0, note: '' },
+            aksam: { kcal: 0, note: '' },
+            ara: { kcal: 0, note: '' }
+          },
+          workout: '',
+          weightCal: 0,
+          cardioCal: 0
+        };
+      }
+      return appData.days[dateStr];
+    }
+
+    // ==================== GÜN DEĞİŞTİRME ====================
+    function changeDate(offset) {
+      const d = parseDateStr(selectedDate);
+      d.setDate(d.getDate() + offset);
+      selectedDate = formatDateStr(d);
+      renderDaily();
+    }
+
+    function resetToToday() {
+      selectedDate = getTodayStr();
+      renderDaily();
+    }
+
+    // ==================== GÜNLÜK EKRAN RENDER ====================
+    function renderDaily() {
+      const day = ensureDayData(selectedDate);
+      const target = Number(appData.settings.dailyCalorieTarget) || 2500;
+
+      document.getElementById('current-date-label').textContent = getTurkishDateLabel(selectedDate);
+      document.getElementById('daily-target-display').textContent = target;
+
+      // Öğünleri hesapla ve listele
+      let totalIntake = 0;
+      const mealsContainer = document.getElementById('meals-container');
+      mealsContainer.innerHTML = '';
+
+      MEAL_DEFS.forEach(m => {
+        const mealData = day.meals[m.id] || { kcal: 0, note: '' };
+        const kcal = Number(mealData.kcal) || 0;
+        totalIntake += kcal;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => openMealModal(m.id);
+        card.className = 'w-full glass-card hover:border-zinc-700 active:scale-[0.99] rounded-2xl p-3.5 flex items-center justify-between text-left transition';
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 pr-2">
+            <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-lg shrink-0">
+              ${m.icon}
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-zinc-100">${m.name}</p>
+              <p class="text-xs text-zinc-400 truncate">${mealData.note ? escapeHtml(mealData.note) : 'Not eklemek için dokun...'}</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-base font-extrabold ${kcal > 0 ? 'text-emerald-400' : 'text-zinc-500'}">${kcal}</span>
+            <span class="block text-[10px] text-zinc-500">kcal</span>
+          </div>
+        `;
+        mealsContainer.appendChild(card);
+      });
+
+      // Kalori & İlerleme Çubuğu Güncelleme
+      const remaining = target - totalIntake;
+      const pct = Math.min(100, Math.round((totalIntake / target) * 100));
+      const progressEl = document.getElementById('calorie-progress');
+      const remainingEl = document.getElementById('daily-remaining');
+      const remainingLabel = document.getElementById('remaining-label');
+
+      document.getElementById('daily-intake').textContent = totalIntake;
+      progressEl.style.width = `${pct}%`;
+
+      if (remaining >= 0) {
+        remainingLabel.textContent = 'Kalan';
+        remainingEl.textContent = remaining;
+        remainingEl.className = 'text-2xl font-bold text-emerald-400 mt-0.5';
+        progressEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+      } else {
+        remainingLabel.textContent = 'Aşılan';
+        remainingEl.textContent = `+${Math.abs(remaining)}`;
+        remainingEl.className = 'text-2xl font-bold text-rose-400 mt-0.5';
+        progressEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+      }
+
+      // Spor & Net Kalori
+      const wCal = Number(day.weightCal) || 0;
+      const cCal = Number(day.cardioCal) || 0;
+      const totalBurned = wCal + cCal;
+      const netCal = totalIntake - totalBurned;
+
+      document.getElementById('daily-burned').textContent = `${totalBurned} kcal`;
+      document.getElementById('daily-net').textContent = `${netCal} kcal`;
+
+      document.getElementById('input-weight-cal').value = wCal || '';
+      document.getElementById('input-cardio-cal').value = cCal || '';
+
+      // Antrenman Butonları Durumu
+      const badge = document.getElementById('workout-badge');
+      badge.textContent = day.workout || 'Seçilmedi';
+      badge.className = day.workout
+        ? 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30'
+        : 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400';
+
+      document.querySelectorAll('.workout-btn').forEach(btn => {
+        const isSelected = btn.dataset.workout === day.workout;
+        if (isSelected) {
+          btn.className = 'workout-btn py-3 px-3 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-sm font-bold text-amber-300 transition active:scale-95 flex items-center justify-center gap-2';
+        } else {
+          btn.className = 'workout-btn py-3 px-3 rounded-xl border border-zinc-800 bg-zinc-900/90 text-sm font-semibold text-zinc-300 transition active:scale-95 flex items-center justify-center gap-2';
+        }
+      });
+    }
+
+    // ==================== ÖĞÜN MODAL İŞLEMLERİ ====================
+    function openMealModal(mealId) {
+      activeMealId = mealId;
+      const def = MEAL_DEFS.find(m => m.id === mealId);
+      const day = ensureDayData(selectedDate);
+      const current = day.meals[mealId] || { kcal: 0, note: '' };
+
+      document.getElementById('modal-meal-icon').textContent = def.icon;
+      document.getElementById('modal-meal-title').textContent = def.name;
+      document.getElementById('modal-meal-kcal').value = current.kcal || '';
+      document.getElementById('modal-meal-note').value = current.note || '';
+
+      const modal = document.getElementById('meal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('modal-meal-kcal').focus(), 100);
+    }
+
+    function closeMealModal() {
+      const modal = document.getElementById('meal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeMealId = null;
+    }
+
+    function adjustModalKcal(delta) {
+      const input = document.getElementById('modal-meal-kcal');
+      const val = Number(input.value) || 0;
+      input.value = Math.max(0, val + delta);
+    }
+
+    function saveMealModal() {
+      if (!activeMealId) return;
+      const day = ensureDayData(selectedDate);
+      const kcal = Math.max(0, Number(document.getElementById('modal-meal-kcal').value) || 0);
+      const note = document.getElementById('modal-meal-note').value.trim();
+
+      day.meals[activeMealId] = { kcal, note };
+      saveData();
+      closeMealModal();
+      renderDaily();
+      showToast('Öğün kaydedildi');
+    }
+
+    // ==================== ANTRENMAN & YAKILAN KALORİ ====================
+    function selectWorkout(type) {
+      const day = ensureDayData(selectedDate);
+      day.workout = (day.workout === type) ? '' : type;
+      saveData();
+      renderDaily();
+    }
+
+    function updateBurnedCalories() {
+      const day = ensureDayData(selectedDate);
+      day.weightCal = Math.max(0, Number(document.getElementById('input-weight-cal').value) || 0);
+      day.cardioCal = Math.max(0, Number(document.getElementById('input-cardio-cal').value) || 0);
+      saveData();
+
+      // Sadece üst özet rakamlarını anlık güncelle (input odağını kaybetmemek için)
+      let totalIntake = 0;
+      MEAL_DEFS.forEach(m => totalIntake += Number(day.meals[m.id]?.kcal) || 0);
+      const totalBurned = day.weightCal + day.cardioCal;
+      document.getElementById('daily-burned').textContent = `${totalBurned} kcal`;
+      document.getElementById('daily-net').textContent = `${totalIntake - totalBurned} kcal`;
+    }
+
+    // ==================== HAFTALIK ÖZET & KİLO TAKİBİ ====================
+    function renderWeekly() {
+      const targetDaily = Number(appData.settings.dailyCalorieTarget) || 2500;
+      const targetWeekly = targetDaily * 7;
+      const workoutGoal = Number(appData.settings.weeklyWorkoutTarget) || 4;
+
+      // Son 7 günün tarih dizisi (eskiden yeniye)
+      const last7 = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        last7.push(formatDateStr(d));
+      }
+
+      const startLabel = parseDateStr(last7[0]).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+      const endLabel = parseDateStr(last7[6]).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+      document.getElementById('weekly-date-range').textContent = `${startLabel} – ${endLabel}`;
+
+      let totalIntake = 0;
+      let totalBurned = 0;
+      const workoutCounts = {};
+      let activeWorkoutDays = 0;
+
+      const barsContainer = document.getElementById('weekly-bars');
+      const daysGrid = document.getElementById('weekly-workout-days');
+      barsContainer.innerHTML = '';
+      daysGrid.innerHTML = '';
+
+      const dayStats = last7.map(dStr => {
+        const dObj = appData.days[dStr];
+        let intake = 0;
+        let burned = 0;
+        let workout = '';
+        if (dObj) {
+          MEAL_DEFS.forEach(m => intake += Number(dObj.meals?.[m.id]?.kcal) || 0);
+          burned = (Number(dObj.weightCal) || 0) + (Number(dObj.cardioCal) || 0);
+          workout = dObj.workout || '';
+        }
+        totalIntake += intake;
+        totalBurned += burned;
+
+        if (workout && workout !== 'Dinlenme') {
+          activeWorkoutDays++;
+          const shortName = workout.split(' ')[0]; // İtiş, Çekiş, Bacak
+          workoutCounts[shortName] = (workoutCounts[shortName] || 0) + 1;
+        }
+        return { dStr, intake, burned, workout };
+      });
+
+      const maxVal = Math.max(targetDaily * 1.15, ...dayStats.map(s => s.intake));
+
+      dayStats.forEach(s => {
+        const d = parseDateStr(s.dStr);
+        const dayShort = d.toLocaleDateString('tr-TR', { weekday: 'short' }).slice(0, 3);
+        const heightPct = Math.max(6, Math.round((s.intake / maxVal) * 100));
+        const overTarget = s.intake > targetDaily;
+
+        // Çubuk grafik
+        const barCol = document.createElement('div');
+        barCol.className = 'flex-1 flex flex-col items-center gap-1 h-full justify-end';
+        barCol.innerHTML = `
+          <span class="text-[9px] text-zinc-400 font-medium">${s.intake > 0 ? s.intake : ''}</span>
+          <div class="w-full bg-zinc-800/80 rounded-t-lg h-20 flex items-end overflow-hidden">
+            <div class="w-full ${overTarget ? 'bg-rose-500' : 'bg-emerald-500'} rounded-t-lg transition-all" style="height: ${heightPct}%"></div>
+          </div>
+          <span class="text-[10px] font-semibold text-zinc-400">${dayShort}</span>
+        `;
+        barsContainer.appendChild(barCol);
+
+        // Mini antrenman takvimi
+        let icon = '·';
+        let cellStyle = 'bg-zinc-900 border-zinc-800 text-zinc-600';
+        if (s.workout.includes('İtiş')) { icon = '💪'; cellStyle = 'bg-amber-500/15 border-amber-500/40 text-amber-300'; }
+        else if (s.workout.includes('Çekiş')) { icon = '🦍'; cellStyle = 'bg-sky-500/15 border-sky-500/40 text-sky-300'; }
+        else if (s.workout.includes('Bacak')) { icon = '🦵'; cellStyle = 'bg-purple-500/15 border-purple-500/40 text-purple-300'; }
+        else if (s.workout === 'Dinlenme') { icon = '🔋'; cellStyle = 'bg-zinc-800/80 border-zinc-700 text-zinc-400'; }
+
+        const dayCell = document.createElement('div');
+        dayCell.className = `rounded-xl border py-2 flex flex-col items-center justify-center gap-1 ${cellStyle}`;
+        dayCell.innerHTML = `
+          <span class="text-[10px] font-medium">${dayShort}</span>
+          <span class="text-sm">${icon}</span>
+        `;
+        daysGrid.appendChild(dayCell);
+      });
+
+      document.getElementById('weekly-total-intake').textContent = totalIntake.toLocaleString('tr-TR');
+      document.getElementById('weekly-total-burned').textContent = totalBurned.toLocaleString('tr-TR');
+      document.getElementById('weekly-target-kcal').textContent = targetWeekly.toLocaleString('tr-TR');
+
+      const statusBadge = document.getElementById('weekly-status-badge');
+      if (totalIntake <= targetWeekly) {
+        statusBadge.textContent = 'Başarılı';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else {
+        statusBadge.textContent = 'Hedef Aşıldı';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      }
+
+      // Antrenman Özeti Rozetleri
+      document.getElementById('weekly-workout-goal-text').textContent = `${activeWorkoutDays} / ${workoutGoal} Gün`;
+      const summaryContainer = document.getElementById('weekly-workout-summary');
+      summaryContainer.innerHTML = '';
+
+      const entries = Object.entries(workoutCounts);
+      if (entries.length === 0) {
+        summaryContainer.innerHTML = '<span class="text-xs text-zinc-500">Son 7 günde henüz antrenman kaydı yok.</span>';
+      } else {
+        entries.forEach(([name, count]) => {
+          const pill = document.createElement('span');
+          pill.className = 'px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-200';
+          pill.textContent = `${count} ${name}`;
+          summaryContainer.appendChild(pill);
+        });
+      }
+
+      renderWeights();
+    }
+
+    // ==================== KİLO TAKİBİ ====================
+    function addWeightEntry() {
+      const input = document.getElementById('input-weight-kg');
+      const kg = parseFloat(input.value);
+      if (!kg || kg < 30 || kg > 250) {
+        showToast('Geçerli bir kilo girin');
+        return;
+      }
+
+      const today = getTodayStr();
+      const existingIdx = appData.weights.findIndex(w => w.date === today);
+      if (existingIdx >= 0) {
+        appData.weights[existingIdx].kg = kg;
+      } else {
+        appData.weights.push({ date: today, kg });
+      }
+
+      appData.weights.sort((a, b) => a.date.localeCompare(b.date));
+      input.value = '';
+      saveData();
+      renderWeights();
+      showToast('Kilo kaydedildi');
+    }
+
+    function deleteWeightEntry(dateStr) {
+      appData.weights = appData.weights.filter(w => w.date !== dateStr);
+      saveData();
+      renderWeights();
+    }
+
+    function renderWeights() {
+      const listEl = document.getElementById('weight-list');
+      const diffBadge = document.getElementById('weight-diff-badge');
+      const chartContainer = document.getElementById('weight-chart-container');
+      const svg = document.getElementById('weight-svg');
+
+      listEl.innerHTML = '';
+      const weights = appData.weights;
+
+      if (weights.length === 0) {
+        diffBadge.textContent = '-- kg';
+        chartContainer.classList.add('hidden');
+        listEl.innerHTML = '<p class="text-xs text-zinc-500 text-center py-3">Henüz kilo kaydı eklenmedi.</p>';
+        return;
+      }
+
+      // İlk ve son kilo farkı
+      if (weights.length >= 2) {
+        const diff = (weights[weights.length - 1].kg - weights[0].kg).toFixed(1);
+        const sign = diff > 0 ? '+' : '';
+        diffBadge.textContent = `Toplam: ${sign}${diff} kg`;
+        diffBadge.className = diff <= 0
+          ? 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400'
+          : 'text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400';
+      } else {
+        diffBadge.textContent = `${weights[0].kg} kg`;
+      }
+
+      // SVG Çizgi Grafik (en az 2 kayıt varsa)
+      if (weights.length >= 2) {
+        chartContainer.classList.remove('hidden');
+        const recent = weights.slice(-8);
+        const minKg = Math.min(...recent.map(w => w.kg)) - 0.5;
+        const maxKg = Math.max(...recent.map(w => w.kg)) + 0.5;
+        const range = Math.max(0.5, maxKg - minKg);
+
+        const points = recent.map((w, idx) => {
+          const x = 15 + (idx / (recent.length - 1)) * 270;
+          const y = 75 - ((w.kg - minKg) / range) * 60;
+          return { x, y, kg: w.kg };
+        });
+
+        const polyPoints = points.map(p => `${p.x},${p.y}`).join(' ');
+        svg.innerHTML = `
+          <polyline fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+          ${points.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#09090b" stroke="#38bdf8" stroke-width="2.5" />
+            <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#e4e4e7" font-size="10" font-weight="bold">${p.kg}</text>
+          `).join('')}
+        `;
+      } else {
+        chartContainer.classList.add('hidden');
+      }
+
+      // Ters kronolojik liste
+      [...weights].reverse().forEach((w, idx, arr) => {
+        const prev = arr[idx + 1];
+        let deltaHtml = '';
+        if (prev) {
+          const d = (w.kg - prev.kg).toFixed(1);
+          const color = d <= 0 ? 'text-emerald-400' : 'text-rose-400';
+          deltaHtml = `<span class="text-xs font-semibold ${color}">(${d > 0 ? '+' : ''}${d})</span>`;
+        }
+
+        const dateFormatted = parseDateStr(w.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between bg-zinc-900/90 border border-zinc-800/70 rounded-xl px-3.5 py-2.5';
+        row.innerHTML = `
+          <div>
+            <p class="text-sm font-bold text-white">${w.kg.toFixed(1)} kg ${deltaHtml}</p>
+            <p class="text-[11px] text-zinc-400">${dateFormatted}</p>
+          </div>
+          <button onclick="deleteWeightEntry('${w.date}')" class="p-1.5 text-zinc-500 hover:text-rose-400">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        `;
+        listEl.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    // ==================== AYARLAR & YEDEKLEME ====================
+    function renderSettings() {
+      document.getElementById('setting-cal-target').value = appData.settings.dailyCalorieTarget;
+      document.getElementById('setting-workout-target').value = appData.settings.weeklyWorkoutTarget;
+    }
+
+    function saveSettings() {
+      const cal = Math.max(800, Number(document.getElementById('setting-cal-target').value) || 2500);
+      const work = Math.min(7, Math.max(1, Number(document.getElementById('setting-workout-target').value) || 4));
+      appData.settings.dailyCalorieTarget = cal;
+      appData.settings.weeklyWorkoutTarget = work;
+      saveData();
+      showToast('Hedefler güncellendi');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fittakip-yedek-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Yedek indirildi');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.settings && imported.days) {
+            appData = imported;
+            saveData();
+            renderDaily();
+            renderSettings();
+            showToast('Veriler başarıyla yüklendi');
+          } else {
+            alert('Geçersiz yedek dosyası formatı.');
+          }
+        } catch {
+          alert('JSON dosyası okunamadı.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== SEKME GEÇİŞİ & URL PARAMETRESİ ====================
+    function switchTab(tabName) {
+      ['daily', 'weekly', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.className = (t === tabName)
+          ? 'nav-btn flex flex-col items-center gap-1 text-emerald-400'
+          : 'nav-btn flex flex-col items-center gap-1 text-zinc-500';
+      });
+
+      document.getElementById('date-nav').classList.toggle('hidden', tabName !== 'daily');
+      const subtitles = { daily: 'Günlük Özet', weekly: 'Haftalık Analiz & Kilo', settings: 'Hedefler & Yedek' };
+      document.getElementById('header-subtitle').textContent = subtitles[tabName];
+
+      if (tabName === 'daily') renderDaily();
+      if (tabName === 'weekly') renderWeekly();
+      if (tabName === 'settings') renderSettings();
+      lucide.createIcons();
+    }
+
+    function handleUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const action = (params.get('ekle') || '').toLowerCase();
+      if (!action) return;
+
+      if (['kahvalti', 'ogle', 'aksam', 'ara'].includes(action)) {
+        switchTab('daily');
+        setTimeout(() => openMealModal(action), 200);
+      } else if (action === 'spor') {
+        switchTab('daily');
+        setTimeout(() => {
+          const el = document.getElementById('workout-section');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('highlight-pulse');
+        }, 200);
+      } else if (action === 'kilo') {
+        switchTab('weekly');
+        setTimeout(() => {
+          const el = document.getElementById('weight-section');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('highlight-pulse');
+          document.getElementById('input-weight-kg').focus();
+        }, 200);
+      }
+
+      // Parametreyi temizle ki sayfa yenilenince tekrar açılmasın
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    // ==================== DİĞER YARDIMCILAR ====================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // ==================== BAŞLATMA ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      renderDaily();
+      lucide.createIcons();
+      handleUrlParams();
+    });
+  </script>
+</body>
+</html>
